@@ -6,39 +6,39 @@ const config: Config = {
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
-  darkMode: "class",
   theme: {
     extend: {
       colors: {
-        background: "#080c14",
-        surface: "#0f1624",
-        "surface-light": "#172033",
-        "surface-border": "#1e293b",
-        primary: {
-          DEFAULT: "#38bdf8",
-          hover: "#0ea5e9",
-          dark: "#0284c7",
-          glow: "rgba(56, 189, 248, 0.15)",
-        },
+        background: "#F8FAFC",
+        card: "#FFFFFF",
+        surface: "#F1F5F9",
+        border: "#E2E8F0",
+        ink: "#0F172A",
+        muted: "#475569",
+        subtle: "#64748B",
         accent: {
-          emerald: "#10b981",
-          violet: "#a855f7",
-          amber: "#f59e0b",
-          rose: "#f43f5e",
+          DEFAULT: "#2563EB",
+          hover: "#1D4ED8",
+          subtle: "#EFF6FF",
         },
-        muted: "#94a3b8",
-        subtle: "#64748b",
+        teal: {
+          accent: "#0D9488",
+        },
+        btn: {
+          DEFAULT: "#0F172A",
+          hover: "#2563EB",
+        },
       },
       fontFamily: {
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],
         mono: ["var(--font-jetbrains)", "monospace"],
       },
-      backgroundImage: {
-        "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
-        "grid-pattern": "linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px)",
-      },
-      animation: {
-        "pulse-slow": "pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+      boxShadow: {
+        xs: "0 1px 2px rgba(15, 23, 42, 0.04)",
+        enterprise:
+          "0 1px 3px rgba(15, 23, 42, 0.04), 0 8px 24px -4px rgba(15, 23, 42, 0.06)",
+        "enterprise-hover":
+          "0 4px 12px rgba(15, 23, 42, 0.06), 0 16px 32px -6px rgba(37, 99, 235, 0.1)",
       },
     },
   },

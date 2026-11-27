@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, FileDown, Terminal } from "lucide-react";
+import { Menu, X, FileDown } from "lucide-react";
 import { PERSONAL_INFO } from "@/data/portfolioData";
 
 export default function Navbar() {
@@ -11,60 +11,54 @@ export default function Navbar() {
   const pathname = usePathname();
 
   const navLinks = [
-    { name: "Home", href: "/" },
     { name: "Projects", href: "/projects" },
     { name: "Experience", href: "/experience" },
     { name: "About", href: "/about" },
     { name: "Contact", href: "/contact" },
   ];
 
-  const isActive = (href: string) => {
-    if (href === "/") return pathname === "/";
-    return pathname.startsWith(href);
-  };
+  const isActive = (href: string) => pathname.startsWith(href);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-surface-border/60 bg-background/80 backdrop-blur-md">
+    <header className="sticky top-0 z-50 w-full border-b border-slate-200/80 bg-white/80 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        {/* Brand */}
-        <Link 
-          href="/" 
+        {/* Brand with VR monogram */}
+        <Link
+          href="/"
           className="group flex items-center space-x-2.5 transition-opacity hover:opacity-90"
         >
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-primary/40 bg-surface-light/80 text-primary shadow-sm shadow-primary/10 transition-colors group-hover:border-primary">
-            <Terminal className="h-4 w-4" />
-          </div>
-          <div>
-            <span className="text-sm font-semibold tracking-tight text-white sm:text-base">
-              Vardhan Reddy
-            </span>
-            <span className="ml-2 hidden rounded border border-primary/30 bg-primary/10 px-1.5 py-0.5 text-[10px] font-medium tracking-wide text-primary sm:inline-block">
-              AI Engineer
-            </span>
-          </div>
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0F172A] font-mono text-xs font-semibold tracking-tight text-white shadow-sm transition-colors group-hover:bg-blue-600">
+            VR
+          </span>
+          <span className="text-sm font-semibold tracking-tight text-[#0F172A] sm:text-base">
+            Vardhan Reddy
+          </span>
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden items-center space-x-1 md:flex" aria-label="Main Navigation">
+        <nav
+          className="hidden items-center space-x-1 md:flex"
+          aria-label="Main Navigation"
+        >
           {navLinks.map((link) => (
             <Link
               key={link.name}
               href={link.href}
-              className={`rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors ${
+              className={`rounded-lg px-3.5 py-1.5 text-sm transition-colors ${
                 isActive(link.href)
-                  ? "bg-surface-light text-primary shadow-sm"
-                  : "text-muted hover:bg-surface-light/60 hover:text-white"
+                  ? "bg-slate-100 font-medium text-[#0F172A]"
+                  : "text-slate-600 hover:bg-slate-100/70 hover:text-[#0F172A]"
               }`}
             >
               {link.name}
             </Link>
           ))}
 
-          <div className="ml-3 pl-3 border-l border-surface-border">
+          <div className="ml-3 pl-3 border-l border-slate-200">
             <a
               href={PERSONAL_INFO.resumeUrl}
               download
-              className="flex items-center space-x-1.5 rounded-lg border border-primary/40 bg-primary/10 px-3.5 py-1.5 text-xs font-medium text-primary transition-all hover:bg-primary hover:text-background"
+              className="inline-flex items-center space-x-1.5 rounded-lg bg-[#0F172A] px-3.5 py-1.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-blue-600"
             >
               <FileDown className="h-3.5 w-3.5" />
               <span>Resume</span>
@@ -72,20 +66,20 @@ export default function Navbar() {
           </div>
         </nav>
 
-        {/* Mobile Menu Button */}
+        {/* Mobile Menu Controls */}
         <div className="flex items-center space-x-2 md:hidden">
           <a
             href={PERSONAL_INFO.resumeUrl}
             download
-            className="flex items-center space-x-1 rounded-md border border-primary/40 bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary"
+            className="inline-flex items-center space-x-1 rounded-lg bg-[#0F172A] px-3 py-1.5 text-xs font-medium text-white shadow-sm"
           >
             <FileDown className="h-3 w-3" />
-            <span>CV</span>
+            <span>Resume</span>
           </a>
           <button
             type="button"
             onClick={() => setIsOpen(!isOpen)}
-            className="rounded-md p-1.5 text-muted hover:bg-surface-light hover:text-white focus:outline-none"
+            className="rounded-lg p-1.5 text-slate-600 hover:bg-slate-100 hover:text-[#0F172A] focus:outline-none"
             aria-label="Toggle navigation menu"
           >
             {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -95,17 +89,17 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       {isOpen && (
-        <div className="border-b border-surface-border bg-surface/95 px-4 pb-4 pt-2 md:hidden backdrop-blur-lg">
+        <div className="border-b border-slate-200 bg-white/95 backdrop-blur-md px-4 pb-4 pt-2 md:hidden">
           <nav className="flex flex-col space-y-1">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
                 href={link.href}
                 onClick={() => setIsOpen(false)}
-                className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+                className={`rounded-lg px-3 py-2 text-sm transition-colors ${
                   isActive(link.href)
-                    ? "bg-surface-light text-primary"
-                    : "text-muted hover:bg-surface-light/60 hover:text-white"
+                    ? "bg-slate-100 font-medium text-[#0F172A]"
+                    : "text-slate-600 hover:bg-slate-50 hover:text-[#0F172A]"
                 }`}
               >
                 {link.name}

@@ -36,7 +36,6 @@ export interface Project {
 
 export interface SkillCategory {
   title: string;
-  icon: string;
   skills: string[];
 }
 
@@ -44,7 +43,7 @@ export interface ExperienceItem {
   role: string;
   organization: string;
   period: string;
-  type: "Internship" | "Simulation" | "Community Leadership";
+  type: "Internship" | "Simulation" | "Leadership";
   location: string;
   description: string;
   highlights: string[];
@@ -64,10 +63,11 @@ export interface AchievementItem {
 export const PERSONAL_INFO = {
   fullName: "Vardhan Kumar Reddy RamiReddy",
   shortName: "Vardhan Reddy",
-  primaryRole: "AI Engineer",
-  secondaryPositioning: "Generative AI • AI Agents • Machine Learning • Software Engineering",
-  heroDescription: "Building intelligent systems that combine AI reasoning, machine learning and production-grade software engineering.",
-  bio: "Final-year Artificial Intelligence & Data Science student building real, production-oriented intelligent systems. Focused on Multi-Agent architectures, Generative AI applications, RAG pipelines, and full-stack software engineering that translates machine learning research into dependable software.",
+  primaryRole: "AI & Software Engineer",
+  secondaryPositioning: "B.Tech AI & Data Science (2027)",
+  heroDescription:
+    "I build practical AI agents, fraud detection pipelines, and full-stack web applications.",
+  bio: "Final-year AI & Data Science undergraduate focused on turning LLM reasoning and machine learning models into reliable backend systems. I work across Python, FastAPI, TypeScript, and Next.js—combining deterministic code with targeted AI workflows.",
   email: "reddyvardhankumar.r@gmail.com",
   phone: "+91 6302876203",
   location: "Andhra Pradesh, India",
@@ -82,13 +82,15 @@ export const PROJECTS: Project[] = [
     id: "risklens-ai",
     slug: "risklens-ai",
     title: "RiskLens AI",
-    subtitle: "AI-Powered Financial Risk Intelligence & Fraud Detection",
-    category: "AI Agents / FinTech / Generative AI",
+    subtitle: "Real-time payment fraud scoring and automated investigation",
+    category: "FinTech / Fraud Detection",
     badge: "Flagship Project",
     featured: true,
     heroProject: true,
-    valueProposition: "Transforming real payment events into explainable risk intelligence and automated ALLOW, REVIEW, or BLOCK decisions.",
-    description: "RiskLens AI is an AI-powered real-time financial risk intelligence platform designed to help merchants identify fraudulent transactions, understand why a payment is risky, and make informed ALLOW, REVIEW, or BLOCK decisions before financial loss occurs.",
+    valueProposition:
+      "RiskLens AI splits fraud detection into two layers: a fast, deterministic Scikit-learn classifier for real-time scoring, and a Google Gemini investigation agent that compiles a readable audit summary when a payment needs review.",
+    description:
+      "RiskLens AI is a payment risk system that verifies Razorpay webhooks, deduplicates events in PostgreSQL, scores transactions using an 8-feature Scikit-learn classifier, and runs a Gemini investigation workflow on flagged payments.",
     githubUrl: "https://github.com/VardhanReddy024/RiskLensAI",
     liveUrl: "https://risklens-platform.vercel.app/",
     techStack: [
@@ -99,80 +101,92 @@ export const PROJECTS: Project[] = [
       "Google Gemini",
       "Razorpay API",
       "Scikit-learn",
-      "Tailwind CSS"
+      "Tailwind CSS",
     ],
     architectureHighlights: [
-      "HMAC-SHA256 Razorpay webhook boundary with timing-safe signature comparison",
-      "Idempotent event processing preventing duplicate transactions from concurrent webhooks",
-      "Tabular binary classification engine evaluating 8 distinct risk signals",
-      "Gemini AI investigation agent generating evidence-backed risk explanations",
-      "PostgreSQL authoritative persistence with tenant data isolation"
+      "Verifies Razorpay payment.captured webhooks using HMAC-SHA256 (timingSafeEqual)",
+      "Locks and deduplicates events in PostgreSQL so each transaction is recorded once",
+      "Runs an 8-feature tabular ML model to score transactions (0–100) into ALLOW, REVIEW, or BLOCK",
+      "Triggers Gemini on flagged transactions to explain the exact risk triggers for manual review",
+      "Stores payment records, feature values, and audit summaries in PostgreSQL",
     ],
-    problem: "Financial fraud is treated as a shallow binary classification problem by conventional gateways. When a suspicious payment occurs, merchants have no visibility into why it was flagged, which risk signals triggered the score, or how to take defensible action before settlement.",
-    whyItMatters: "False positives kill legitimate conversion rates, while undetected fraud leads to chargeback penalties and merchant account termination. Real-world payments demand low-latency scoring coupled with deep, explainable investigation traces.",
-    solution: "RiskLens AI pairs a fast, deterministic tabular fraud classification model with an autonomous AI investigation agent powered by Google Gemini. Payment webhooks are verified, normalized, idempotently deduplicated, scored into an ALLOW/REVIEW/BLOCK tier, and accompanied by explainable risk factors.",
+    problem:
+      "Standard payment gateways only return a binary pass/fail flag. When a transaction looks suspicious, merchants don't know which signals triggered the risk score or whether they should hold settlement.",
+    whyItMatters:
+      "False positives block legitimate customer checkouts, while missed fraud causes chargeback losses. Payment systems need fast, consistent scoring paired with clear explanations when manual review is needed.",
+    solution:
+      "RiskLens AI splits fraud detection into two layers: a fast, deterministic Scikit-learn classifier for real-time scoring, and a Google Gemini investigation agent that compiles a readable audit summary when a payment needs review.",
     systemArchitecture: [
-      "Ingestion Boundary: Razorpay webhook endpoint verifying HMAC-SHA256 signatures with timingSafeEqual.",
-      "Idempotency Guard: Atomic webhook claiming preventing dual execution on provider retries.",
-      "Normalization: Ingestion and unit conversion (INR paise to standard currency units) and merchant context enrichment.",
-      "Tabular ML Classifier: Binary logistic-regression scoring layer evaluating multi-dimensional risk vectors.",
-      "Decision Engine: Rule-guided thresholding producing strict ALLOW, REVIEW, or BLOCK actions.",
-      "AI Investigation Agent: Gemini LLM extracting evidence, correlating merchant history, and generating human-readable investigative narratives.",
-      "Persistence Layer: PostgreSQL relational storage tracking transactional status, audit history, and decision traces."
+      "Webhook Ingestion: Verifies Razorpay payment.captured webhooks using HMAC-SHA256 (timingSafeEqual).",
+      "Idempotent Ledger: Locks and deduplicates events in PostgreSQL so each transaction is recorded once.",
+      "Normalization: Converts amounts from paise to INR and attaches merchant context.",
+      "Risk Scoring: Runs an 8-feature tabular ML model to score transactions (0–100) into ALLOW, REVIEW, or BLOCK.",
+      "Investigation Summary: Triggers Gemini on flagged transactions to explain the exact risk triggers for manual review.",
+      "Persistence: Stores transaction state, scores, and audit notes in PostgreSQL.",
     ],
     aiArchitecture: {
-      title: "Hybrid ML Classifier + LLM Investigation Agent",
-      description: "Fast numerical risk scoring is decoupled from deep textual reasoning to ensure sub-second API responses while still generating rich post-event forensic intelligence.",
+      title: "Two-Layer ML Classifier + LLM Investigation",
+      description:
+        "Fast numerical scoring stays separate from text generation so API responses stay predictable while flagged payments still receive readable audit notes.",
       components: [
-        "Tabular Model Signals: Amount Ratio, Distance Anomaly, Device Risk, New Device, Network Reputation, Merchant Category Risk, Authentication Risk, and Irreversible Payment Rail.",
-        "Deterministic Risk Scoring: 0 to 100 Risk Score mapped to deterministic Risk Tiers (LOW: ALLOW, MEDIUM: REVIEW, HIGH: BLOCK).",
-        "Gemini Investigation Agent: Ingests normalized transaction parameters, identifies top contributing negative signals, and synthesizes an executive case summary with recommended merchant mitigation steps."
-      ]
+        "Tabular Model Features: Amount ratio, distance anomaly, device risk, new device flag, network reputation, merchant category risk, authentication risk, and payment rail irreversibility.",
+        "Deterministic Risk Tiers: Maps the 0–100 model score directly into ALLOW, REVIEW, or BLOCK outcomes.",
+        "Gemini Investigation Agent: Reads normalized transaction fields and top contributing features to summarize why a payment was flagged.",
+      ],
     },
     keyDecisions: [
       {
-        decision: "Decoupling Tabular ML Scoring from LLM Reasoning",
-        rationale: "Running an LLM synchronously on every payment event would introduce latency and unpredictability. Tabular ML provides immediate deterministic decisioning, while the LLM agent handles explainability asynchronously."
+        decision: "Separating ML Scoring from LLM Explanations",
+        rationale:
+          "Running an LLM inline on every payment adds latency and variance. Scikit-learn handles the fast score deterministically, and Gemini only runs when a transaction is flagged for review.",
       },
       {
-        decision: "Server-Side HMAC-SHA256 Webhook Verification",
-        rationale: "Ensures payment notifications originate authoritatively from Razorpay without exposure to replay attacks or spoofed payloads."
+        decision: "Server-Side HMAC-SHA256 Verification",
+        rationale:
+          "Checking raw request signatures with timingSafeEqual confirms webhooks actually came from Razorpay before touching database state.",
       },
       {
-        decision: "Idempotent Transaction Claiming",
-        rationale: "Payment webhooks frequently deliver duplicate deliveries. Database-level atomic claiming guarantees one payment corresponds to exactly one ledger entry."
-      }
+        decision: "Idempotent Event Claiming",
+        rationale:
+          "Payment providers retry webhook deliveries. Database constraints and atomic state locks ensure each payment ID enters the ledger once.",
+      },
     ],
     challenges: [
       {
-        challenge: "Handling concurrent duplicate webhooks from Razorpay test triggers without race conditions.",
-        solution: "Implemented transactional database constraints and atomic state locks on the unique payment ID before triggering downstream evaluation."
+        challenge:
+          "Preventing race conditions when Razorpay delivers concurrent duplicate webhook events.",
+        solution:
+          "Added unique constraints and atomic row locks on the payment ID before running scoring or ledger writes.",
       },
       {
-        challenge: "Generating explainable reasoning from tabular feature signals without hallucination.",
-        solution: "Constrained the Gemini prompt schema to only reference mathematically verified signals emitted by the tabular classifier."
-      }
+        challenge:
+          "Keeping Gemini investigation summaries accurate to the underlying model features.",
+        solution:
+          "Restricted the Gemini prompt context to verified feature values and thresholds produced by the Scikit-learn classifier.",
+      },
     ],
     results: [
-      "Built complete end-to-end production payment flow integrated with live Razorpay Test Mode.",
-      "Sub-second deterministic risk scoring across 8 transaction vectors.",
-      "Explainable AI investigation reports complete with evidence breakdowns and audit trails."
+      "End-to-end payment risk workflow integrated with Razorpay Test Mode webhooks.",
+      "Sub-second tabular scoring across 8 transaction features.",
+      "Readable investigation summaries tied directly to the numeric risk triggers.",
     ],
     futureImprovements: [
-      "Support for multi-tenant custom rule builders (velocity rules, IP blocking).",
-      "Graph-based fraud ring detection across shared device fingerprints."
-    ]
+      "Custom per-merchant velocity rules and IP allow/block lists.",
+      "Shared device and UPI pattern matching across linked accounts.",
+    ],
   },
   {
     id: "forensic-lens-ai",
     slug: "forensic-lens-ai",
     title: "Forensic Lens AI",
-    subtitle: "AI-Powered Digital Investigation Agent",
-    category: "AI Agents / Generative AI / Forensics",
-    badge: "Agentic AI System",
+    subtitle: "Digital Investigation Agent",
+    category: "AI Agents / Forensics",
+    badge: "Investigation Agent",
     featured: true,
-    valueProposition: "Autonomous investigation agent that plans, selects tools, correlates evidence across sources, and generates court-ready forensic reports.",
-    description: "Forensic Lens AI is a production-grade Agentic AI platform built for cybercrime investigators, legal professionals, and digital forensic analysts. Rather than a superficial chatbot, it operates as an autonomous agent that inspects digital evidence, runs specialized forensic tools, identifies cross-source entities, reconstructs chronological timelines, and produces auditable, court-ready investigation dossiers.",
+    valueProposition:
+      "An investigation assistant that inspects digital evidence, selects analysis tools automatically, and maps connections across suspects, UPI IDs, bank accounts, and phone numbers.",
+    description:
+      "An investigation assistant that inspects digital evidence, selects analysis tools automatically, and maps connections across suspects, UPI IDs, bank accounts, and phone numbers.",
     githubUrl: "https://github.com/VardhanReddy024/forensic-lens-ai",
     liveUrl: "https://forensic-lens-ai-black.vercel.app/",
     techStack: [
@@ -182,76 +196,88 @@ export const PROJECTS: Project[] = [
       "React Flow",
       "Recharts",
       "Scrypt Auth",
-      "Tailwind CSS"
+      "Tailwind CSS",
     ],
     architectureHighlights: [
-      "Autonomous Agentic Toolbox (OCR, EXIF metadata, Gemini Vision, Entity Extractor)",
-      "Transparent reasoning trace exposing thought, tool selection, and outputs",
-      "Interactive entity relationship graph dynamically connecting suspects, UPI IDs, banks, and phones",
-      "Chronological timeline reconstruction engine synthesizing multi-source timestamps",
-      "Court-ready PDF dossier generation with risk meters and evidence confidence scores"
+      "Combines OCR, EXIF metadata extraction, Gemini Vision, and entity extraction in one workflow",
+      "Logs every tool call and reasoning step so investigators can trace how conclusions were reached",
+      "Interactive node graph (React Flow) visualizing links between entities",
+      "Reconstructs chronological timelines across screenshots and documents",
+      "Exports structured PDF case summaries with extracted evidence",
     ],
-    problem: "Digital crime investigations involve heterogeneous, unstructured evidence (screenshots, bank transaction PDFs, chat transcripts, metadata-stripped images). Investigators spend dozens of hours manually transcribing data, finding common entities, and drafting FIRs or court reports.",
-    whyItMatters: "Human oversight in high-volume fraud or cyber harassment cases causes critical leads—such as shared UPI IDs or modified image EXIF data—to slip through unnoticed.",
-    solution: "Forensic Lens AI provides an autonomous multi-step reasoning agent. Upon evidence ingestion, the agent evaluates the artifact, selects appropriate tools (OCR, EXIF extraction, Vision classification), extracts 10+ entity types, correlates them into an interactive relationship graph, and outputs a court-ready report with complete chain-of-custody logging.",
+    problem:
+      "Digital investigations involve scattered evidence—screenshots, bank PDFs, chat logs, and edited photos. Analysts spend hours manually reading files, copying phone numbers or UPI IDs, and piecing together timelines.",
+    whyItMatters:
+      "In high-volume fraud cases, manual review easily misses shared identifiers—like one UPI ID or edited image appearing across separate complaints.",
+    solution:
+      "Forensic Lens AI inspects uploaded files, chooses the right analysis tools (OCR, EXIF parsing, Gemini Vision, entity extraction), logs every step, and visualizes shared connections in an interactive React Flow graph.",
     systemArchitecture: [
-      "Evidence Ingestion: Drag-and-drop ingestion supporting Images, PDF, DOCX, TXT, ZIP, and video frames.",
-      "Autonomous Agent Core: Dynamic tool-selection loop producing a transparent trace: Thought → Tool Selection → Execution → Observation.",
-      "Toolbox Execution: Local EXIF parsers + Gemini Vision scene classification + OCR text extraction.",
-      "Entity Correlation Engine: Cross-evidence entity resolver linking phones, emails, bank accounts, UPI handles, vehicle plates, and timestamps.",
-      "Graph Visualization: React Flow powered canvas illustrating relationship graphs between evidence and entities.",
-      "Dossier Synthesis: Automated generation of court-formatted reports with risk meters, confidence ratings, and PDF export."
+      "Evidence Upload: Accepts images, PDFs, DOCX, TXT, ZIP archives, and video frames.",
+      "Tool-Selection Loop: Inspects each artifact and logs each step (Thought -> Tool -> Observation).",
+      "Analysis Tools: Local EXIF metadata parser, Gemini Vision inspection, and OCR text extraction.",
+      "Entity Linking: Matches phone numbers, emails, bank accounts, UPI handles, vehicle numbers, and amounts across files.",
+      "Graph View: Interactive React Flow canvas displaying connections between files, suspects, and accounts.",
+      "Report Export: Generates formatted PDF summaries with timelines and extracted identifiers.",
     ],
     aiArchitecture: {
-      title: "Tool-Calling Agent with Structured Entity Correlation",
-      description: "Uses a transparent reasoning loop where each artifact is evaluated through specialized perception tools before cross-evidence synthesis.",
+      title: "Tool-Calling Workflow with Logged Execution Steps",
+      description:
+        "Each uploaded file runs through targeted extraction tools first, then extracted entities are correlated across the case.",
       components: [
-        "EXIF Forgery Detection: Analyzes camera make, software tags, and GPS coordinates to flag manipulated media.",
-        "Gemini Vision & OCR: Performs document transcription, scene categorization, and object detection on visual evidence.",
-        "Entity Extraction & Graph Linking: Resolves heterogeneous identifiers into a unified knowledge graph.",
-        "Case-Grounded Conversational Agent: RAG-style investigation assistant for drafting FIRs, cross-examining witness statements, and summarizing findings."
-      ]
+        "EXIF Metadata Check: Inspects camera make, software tags, timestamps, and GPS fields for signs of editing.",
+        "Gemini Vision & OCR: Transcribes screenshots and classifies visual scenes.",
+        "Entity Graph Linking: Connects shared phone numbers, UPI handles, and bank accounts across files.",
+        "Case Q&A Assistant: Answers questions using only extracted case entities and verified file excerpts.",
+      ],
     },
     keyDecisions: [
       {
-        decision: "Exposing the Agent Reasoning Trace in the UI",
-        rationale: "Forensic investigations require full explainability. Showing the exact sequence of thoughts, tools chosen, and intermediate outputs guarantees transparency required for legal validity."
+        decision: "Showing Every Tool Call and Reasoning Step",
+        rationale:
+          "Investigators need to verify where a finding came from. Displaying the exact tool inputs and outputs avoids opaque answers.",
       },
       {
-        decision: "React Flow for Visual Entity Networks",
-        rationale: "Visual graph exploration enables investigators to instantly identify nexus nodes (e.g., one bank account receiving funds from 5 different victims)."
-      }
+        decision: "React Flow for Entity Connections",
+        rationale:
+          "A node graph makes shared hubs—such as one bank account linked to multiple victims—immediately visible.",
+      },
     ],
     challenges: [
       {
-        challenge: "Handling inconsistent or forged timestamps across different phone operating systems and messaging apps.",
-        solution: "Built a timestamp normalization algorithm that cross-checks file system metadata against message body text and EXIF headers to assign a confidence score."
+        challenge:
+          "Reconciling inconsistent timestamps across screenshots, messaging apps, and EXIF headers.",
+        solution:
+          "Normalized dates into a common format while recording whether each timestamp came from file metadata or message text.",
       },
       {
-        challenge: "Preventing hallucinations when drafting formal legal FIRs.",
-        solution: "Hard-grounded the generation pipeline strictly on extracted entities and verified evidence entries, rejecting unsupported claims."
-      }
+        challenge:
+          "Preventing unsupported claims when generating case summaries.",
+        solution:
+          "Grounded summary generation strictly on extracted entity records and verified artifact observations.",
+      },
     ],
     results: [
-      "Fully operational agent platform deployed live with interactive demo dataset.",
-      "Extracts and connects 10+ entity categories across multi-format evidence.",
-      "Automated export of court-ready PDF investigative dossiers."
+      "Deployed live web application with sample investigation datasets.",
+      "Extracts and links 10+ entity types across mixed document and image uploads.",
+      "Exports structured PDF investigation summaries with timeline and entity tables.",
     ],
     futureImprovements: [
-      "Integration with local open-source vision models (Llama 3.2 Vision / Florence-2) for air-gapped forensic laboratories.",
-      "Audio and voice note transcription with speaker diarization."
-    ]
+      "Local open-weight vision model support for offline environments.",
+      "Audio and voice note transcription with speaker labels.",
+    ],
   },
   {
     id: "codeatlas-ai",
     slug: "codeatlas-ai",
     title: "CodeAtlas AI",
-    subtitle: "Multi-Agent Software Engineering Intelligence Platform",
-    category: "AI Agents / Generative AI / Developer Tools",
-    badge: "Multi-Agent System",
+    subtitle: "Multi-Agent Codebase Auditor",
+    category: "Developer Tools / Multi-Agent",
+    badge: "Multi-Agent",
     featured: true,
-    valueProposition: "Master Agent coordinating specialized AI analyzers to audit repositories, system architecture, security vulnerabilities, and code quality.",
-    description: "CodeAtlas AI is an AI-powered software engineering platform designed to help developers and engineering leads understand, analyze, secure, document, and improve software projects. It uses a Master Agent coordinating specialized sub-agents across repository parsing, dependency checking, system design evaluation, security scanning, and automated documentation synthesis.",
+    valueProposition:
+      "A code analysis platform where a coordinator agent delegates repository reviews across six specialized analyzers covering architecture, security issues, and code quality.",
+    description:
+      "A code analysis platform where a coordinator agent delegates repository reviews across six specialized analyzers covering architecture, security issues, and code quality.",
     githubUrl: "https://github.com/VardhanReddy024/code_atlas",
     techStack: [
       "FastAPI",
@@ -261,153 +287,177 @@ export const PROJECTS: Project[] = [
       "MySQL",
       "Google Gemini",
       "JWT & Bcrypt",
-      "Tailwind CSS"
+      "Tailwind CSS",
     ],
     architectureHighlights: [
-      "Master Agent orchestrating 6 specialized domain sub-agents",
-      "Asynchronous FastAPI backend with SQLAlchemy and MySQL persistence",
-      "Secure JWT authentication with HTTP-only cookies and bcrypt hashing",
-      "Multi-format input processing (GitHub URLs, ZIP archives, raw source code, READMEs)",
-      "Engineering Quality Score dashboard with radar assessments"
+      "Coordinator workflow splitting repository audits into 6 focused sub-agents",
+      "Async FastAPI backend backed by SQLAlchemy and MySQL",
+      "JWT authentication with HTTP-only cookies and bcrypt password hashing",
+      "Supports GitHub URLs, ZIP uploads, raw source files, and READMEs",
+      "Breaks down quality scores across architecture, security, and maintainability",
     ],
-    problem: "Understanding large, unfamiliar codebases during audits, onboarding, or security reviews is time-consuming. Generic LLM chat windows lack the structural context of full repositories, dependencies, and architectural patterns.",
-    whyItMatters: "Security oversights, hidden vulnerabilities, outdated dependencies, and missing architecture documentation accumulate tech debt and create compliance risks.",
-    solution: "CodeAtlas AI implements a multi-agent analysis hierarchy. A Master Agent decomposes a target repository and delegates tasks to specialized agents (Dependency, Architecture, Security, Documentation), consolidating their findings into a cohesive, scored engineering report.",
+    problem:
+      "Reviewing an unfamiliar repository for security issues, outdated dependencies, and structural problems takes hours. Pasting snippets into a single chat window misses how files and dependencies connect.",
+    whyItMatters:
+      "Hidden secrets, vulnerable packages, and missing documentation slow down onboarding and let avoidable bugs ship.",
+    solution:
+      "CodeAtlas AI uses a coordinator agent to map a repository first, then delegates focused checks across six specialized analyzers covering dependencies, architecture, security, documentation, code quality, and onboarding guidance.",
     systemArchitecture: [
-      "Client Layer: Next.js frontend with project management dashboard, code viewer, and report visualizers.",
-      "API Gateway: FastAPI application implementing JWT session security and asynchronous task management.",
-      "Master Orchestrator: Central AI controller that parses repository structure, creates an audit plan, and spawns sub-agents.",
-      "Specialized Agent Pool: Dedicated agents for Dependency & CVE scanning, Architectural Pattern detection, Secret & Vulnerability analysis, and Doc generation.",
-      "Persistence: MySQL relational schema storing project manifests, user credentials, analysis runs, and generated reports."
+      "Frontend: Next.js dashboard for submitting repositories and viewing scored audit reports.",
+      "API Service: Async FastAPI backend with HTTP-only cookie JWT sessions and bcrypt password hashing.",
+      "Coordinator Agent: Parses repository structure, filters noisy build files, and dispatches analysis tasks.",
+      "Six Specialized Analyzers: Focused passes for repository layout, dependencies, architecture, security issues, documentation, and mentorship notes.",
+      "Database: MySQL with SQLAlchemy storing user accounts, projects, and saved audit runs.",
     ],
     aiArchitecture: {
-      title: "Coordinated Multi-Agent Analysis Pipeline",
-      description: "A centralized planning and execution architecture dividing code analysis into orthogonal domains to avoid context window degradation.",
+      title: "Coordinator + Six Specialized Analyzers",
+      description:
+        "Splitting a code audit into six narrower passes avoids overloading one long prompt and keeps each section specific.",
       components: [
-        "Master Agent: Performs initial repository taxonomy, file tree pruning, and task delegation.",
-        "Dependency Agent: Inspects package manifests (package.json, requirements.txt, go.mod) for licenses and outdated packages.",
-        "Architecture Agent: Evaluates design patterns (clean architecture, microservices, MVC) and data flows.",
-        "Security Agent: Scans for hardcoded credentials, injection vulnerabilities, and insecure dependencies.",
-        "Report Synthesizer: Merges multi-agent outputs into an Engineering Quality Score (0-100) with prioritized remediations."
-      ]
+        "Coordinator Agent: Builds the file tree, prunes lockfiles and build directories, and dispatches sub-tasks.",
+        "Dependency Analyzer: Reads manifests like package.json and requirements.txt for outdated or risky packages.",
+        "Architecture Analyzer: Identifies project layout patterns, service boundaries, and data flows.",
+        "Security Analyzer: Checks for hardcoded credentials, unsafe inputs, and common vulnerability patterns.",
+        "Score Synthesizer: Combines analyzer outputs into a 0–100 quality score with prioritized fixes.",
+      ],
     },
     keyDecisions: [
       {
-        decision: "Hierarchical Multi-Agent Design vs. Single Long-Context Prompt",
-        rationale: "Prompting a single LLM with an entire codebase leads to lost-in-the-middle context degradation. Specialized agents produce sharper, reproducible domain assessments."
+        decision: "Focused Sub-Agents Instead of One Giant Prompt",
+        rationale:
+          "Feeding an entire codebase into a single prompt causes details in the middle to get missed. Separate domain passes produce clearer, repeatable feedback.",
       },
       {
-        decision: "FastAPI + MySQL Backend Architecture",
-        rationale: "Provides robust asynchronous task handling for long-running code inspections while retaining ACID compliance for user projects."
-      }
+        decision: "Async FastAPI + MySQL",
+        rationale:
+          "FastAPI handles concurrent LLM analysis calls cleanly while MySQL keeps project history and user data structured.",
+      },
     ],
     challenges: [
       {
-        challenge: "Handling large repositories that exceed token context windows.",
-        solution: "Implemented AST-aware file filtering that prioritizes entry points, schemas, routing tables, and configurations while pruning build artifacts and locks."
+        challenge:
+          "Fitting large repositories inside model context limits.",
+        solution:
+          "Added file filtering to prioritize entry points, routes, schemas, and config files while skipping build outputs and lockfiles.",
       },
       {
-        challenge: "Ensuring consistent scoring across diverse tech stacks.",
-        solution: "Standardized an engineering rubric with weighted components across security, maintainability, documentation, and test coverage."
-      }
+        challenge:
+          "Keeping quality scores consistent across different languages and frameworks.",
+        solution:
+          "Defined a weighted scoring rubric covering security, maintainability, structure, and documentation.",
+      },
     ],
     results: [
-      "Engineered a full-stack working platform with FastAPI, Next.js, and MySQL.",
-      "Coordinated 6 distinct sub-agent workflows producing structured markdown reports.",
-      "Real-time engineering score calculation with actionable remediation roadmaps."
+      "Full-stack application built with FastAPI, Next.js, and MySQL.",
+      "Six coordinated analyzer passes generating structured audit reports.",
+      "Quality breakdown with concrete remediation steps per category.",
     ],
     futureImprovements: [
-      "Integration with GitHub Pull Request webhooks for automated CI/CD code reviews.",
-      "Local vector embeddings for AST-level semantic code search."
-    ]
+      "GitHub Pull Request webhooks for automated diff reviews.",
+      "Local code embeddings for searching across larger monorepos.",
+    ],
   },
   {
     id: "neurogenai",
     slug: "neurogenai",
     title: "NeuroGenAI",
-    subtitle: "Multi-Model Document Intelligence & Conversational AI Platform",
-    category: "Generative AI / RAG / Machine Learning",
-    badge: "Production RAG Platform",
+    subtitle: "Document Search & Q&A Workspace",
+    category: "RAG / Document Search",
+    badge: "RAG Workspace",
     featured: true,
-    valueProposition: "Cloud-hosted multi-model workspace combining document intelligence, semantic RAG search, automated summarization, and conversational AI.",
-    description: "NeuroGenAI is an AI-powered intelligent assistant designed to simplify knowledge extraction, document understanding, and conversational workflows. Deployed to the cloud, it combines modern Large Language Models, embeddings, and semantic document chunking into an accessible web workspace for querying complex PDFs and extracting key business insights.",
+    valueProposition:
+      "A multi-model document workspace for uploading files, running semantic search, and getting cited answers from long PDFs.",
+    description:
+      "A multi-model document workspace for uploading files, running semantic search, and getting cited answers from long PDFs.",
     githubUrl: "https://github.com/VardhanReddy024/NeuroGenAI",
     liveUrl: "https://neurogenai.streamlit.app/",
     techStack: [
       "Python",
       "Streamlit",
       "Google Gemini",
-      "LangChain / LlamaIndex principles",
       "PyPDF",
-      "NLP & Embeddings",
-      "Cloud Deployment"
+      "Embeddings",
+      "Vector Search",
+      "Streamlit Cloud",
     ],
     architectureHighlights: [
-      "End-to-end RAG pipeline: document parsing, chunking, embedding generation, and contextual retrieval",
-      "Document Question Answering with citation grounding",
-      "Automated executive summarization and key point compression",
-      "Context-aware conversational interface with chat memory",
-      "Live cloud deployment on Streamlit Cloud"
+      "Full retrieval pipeline handling PDF parsing, chunking, embeddings, and context retrieval",
+      "Answers grounded with source citations from uploaded documents",
+      "One-click summaries and key takeaways for dense reports",
+      "Multi-turn chat history scoped to uploaded files",
+      "Hosted live on Streamlit Cloud",
     ],
-    problem: "Organizations and students struggle to extract precise answers from lengthy, dense PDFs (research papers, medical reports, financial statements). Generic chatbots cannot reference private documents without hallucinations.",
-    whyItMatters: "Manual document review is slow and error-prone. Reliable document intelligence requires grounding answers strictly within the uploaded text corpus.",
-    solution: "NeuroGenAI implements an integrated document processing pipeline. Users upload documents, which are parsed, indexed, and made available for semantic retrieval, multi-turn conversational exploration, and automatic executive briefing generation.",
+    problem:
+      "Reading through long research papers, technical manuals, or financial reports to find specific facts is slow, and general chatbots invent details when they lack access to the source PDF.",
+    whyItMatters:
+      "When working with private or technical documents, answers are only useful if you can trace them back to the exact passage in the file.",
+    solution:
+      "NeuroGenAI parses uploaded PDFs, splits text into overlapping chunks, indexes embeddings for semantic search, and generates cited answers and quick summaries grounded in the retrieved passages.",
     systemArchitecture: [
-      "Presentation Layer: Interactive Streamlit UI with file dropzone, conversational chat view, and summary panels.",
-      "Document Processing Engine: PDF extraction, text normalization, and sliding-window chunking.",
-      "Embedding & Retrieval Layer: Semantic vector indexing for relevant excerpt retrieval.",
-      "Prompt Orchestration: Contextual prompt formatting enforcing strict anti-hallucination guardrails.",
-      "Generative Engine: Multi-model Gemini inference synthesizing answers with direct context references."
+      "Web Interface: Streamlit workspace for uploading PDFs, chatting over documents, and generating summaries.",
+      "Text Extraction: PDF parsing and normalization with sliding-window chunking.",
+      "Vector Retrieval: Embedding generation and similarity matching to fetch relevant sections.",
+      "Grounded Prompting: Injects retrieved chunks with instructions to cite sources and state when an answer is missing.",
+      "Response Generation: Gemini synthesis returning answers alongside source excerpts.",
     ],
     aiArchitecture: {
-      title: "Retrieval-Augmented Intelligence Pipeline",
-      description: "Extracts high-signal passages from uploaded artifacts to formulate context-rich prompts for LLM response generation.",
+      title: "Retrieval-Augmented Generation Pipeline",
+      description:
+        "Fetches relevant passages from uploaded PDFs before generating answers so responses stay anchored to the source text.",
       components: [
-        "Sliding Window Chunking: Preserves paragraph context and eliminates boundary cutoff issues.",
-        "Semantic Search: Matches user questions against indexed document embeddings.",
-        "Citation Grounding: Formats responses with clear attribution to source sections."
-      ]
+        "Overlapping Chunking: Splits documents with overlap to avoid cutting sentences or definitions in half.",
+        "Semantic Search: Matches user queries against indexed chunk embeddings.",
+        "Source Citations: Attaches references to the retrieved sections in each answer.",
+      ],
     },
     keyDecisions: [
       {
-        decision: "Streamlit for Rapid AI Prototyping and Deployment",
-        rationale: "Streamlit allowed direct Python-to-UI binding, enabling rapid iteration on document processing pipelines and frictionless cloud hosting."
+        decision: "Streamlit for Rapid Iteration and Hosting",
+        rationale:
+          "Keeping the Python PDF pipeline and UI in one codebase made it fast to test chunk sizes, retrieval settings, and deploy publicly.",
       },
       {
-        decision: "Strict Grounding Prompts",
-        rationale: "Ensures the assistant explicitly indicates when an answer is not present in the uploaded document rather than guessing."
-      }
+        decision: "Explicit Missing-Context Guardrails",
+        rationale:
+          "Prompts instruct the model to say when the uploaded PDF doesn't contain the answer rather than guessing from pretraining data.",
+      },
     ],
     challenges: [
       {
-        challenge: "Extracting readable text from multi-column PDF layouts.",
-        solution: "Utilized robust stream-based text extraction with column-aware ordering to prevent text interleaving."
+        challenge:
+          "Preserving reading order in multi-column PDF documents.",
+        solution:
+          "Configured stream-order text extraction and cleanup before chunking.",
       },
       {
-        challenge: "Managing memory across long multi-turn question-answering sessions.",
-        solution: "Implemented session state caching for processed document embeddings to avoid reprocessing on every prompt."
-      }
+        challenge:
+          "Avoiding recomputing embeddings on every follow-up question.",
+        solution:
+          "Cached processed document chunks and embeddings in session state across turns.",
+      },
     ],
     results: [
-      "Successfully deployed public cloud web app at neurogenai.streamlit.app.",
-      "Supports arbitrary multi-page PDF ingestion with instantaneous QA.",
-      "Reliable executive summarization saving hours of manual document reading."
+      "Live public app deployed at neurogenai.streamlit.app.",
+      "Supports multi-page PDF upload, Q&A, and one-click document summaries.",
+      "Cited responses linking back to retrieved source sections.",
     ],
     futureImprovements: [
-      "Integration with hybrid BM25 + dense vector reranking (Cross-Encoders).",
-      "Support for multi-modal image and chart interpretation inside scientific papers."
-    ]
+      "Hybrid keyword (BM25) plus vector search with cross-encoder reranking.",
+      "Table and chart extraction for financial and scientific PDFs.",
+    ],
   },
   {
     id: "urban-heat-mitigation-dashboard",
     slug: "urban-heat-mitigation-dashboard",
     title: "Urban Heat Mitigation Dashboard",
-    subtitle: "Predictive Geospatial Heat Island Analytics & Environmental Modeling",
-    category: "Data Science / AI / Geospatial",
-    badge: "Geospatial Data Science",
+    subtitle: "Geospatial Heat Island Analytics & Cooling Simulation",
+    category: "Data Science / Geospatial",
+    badge: "Data Science",
     featured: false,
-    valueProposition: "Interactive environmental analytics engine modeling surface temperatures, urban canopy density, and data-driven cooling strategies.",
-    description: "An analytical platform designed to evaluate Urban Heat Island (UHI) effects across municipal zones. Utilizes geospatial temperature datasets and surface reflectivity indices to predict temperature anomalies and recommend urban canopy and green space interventions.",
+    valueProposition:
+      "Interactive environmental analytics dashboard modeling surface temperatures, tree canopy density, and cooling scenarios.",
+    description:
+      "An analytics dashboard evaluating Urban Heat Island patterns across city zones using temperature datasets, surface reflectivity, and regression modeling to estimate cooling from green cover.",
     githubUrl: "https://github.com/VardhanReddy024/urban-heat-mitigation-dashboard",
     techStack: [
       "TypeScript",
@@ -416,158 +466,176 @@ export const PROJECTS: Project[] = [
       "NumPy",
       "Data Analytics",
       "Geospatial Modeling",
-      "Tailwind CSS"
+      "Tailwind CSS",
     ],
     architectureHighlights: [
-      "Geospatial temperature anomaly analysis",
-      "Predictive regression modeling for urban canopy cooling impacts",
-      "Interactive data visualizations for urban planning stakeholders"
+      "Spatial grid aggregation for surface temperature anomalies",
+      "Multivariate regression estimating cooling impact from tree canopy",
+      "Interactive scenario charts for comparing mitigation options",
     ],
-    problem: "Urban heat islands elevate energy consumption and create severe climate vulnerability in densely built environments. City planners lack accessible tools to test mitigation scenarios.",
-    whyItMatters: "Data-driven tree canopy expansion and reflective surface materials can reduce local ambient temperatures by 2-5°C when deployed in optimal zones.",
-    solution: "A dashboard modeling environmental features and simulating temperature reduction based on targeted vegetative cover and high-albedo materials.",
+    problem:
+      "Dense urban zones trap heat and drive up cooling energy use, yet planners often lack simple tools to test how tree planting or reflective roofs affect local temperatures.",
+    whyItMatters:
+      "Targeted tree cover and high-albedo surfaces can lower neighborhood ambient temperatures by 2–5°C when placed in the hottest zones.",
+    solution:
+      "The dashboard combines spatial temperature records with land-cover metrics so users can simulate cooling gains from added canopy and reflective surfaces.",
     systemArchitecture: [
-      "Data Ingestion: Environmental and temperature readings normalized across geographic coordinates.",
-      "Analysis Pipeline: Statistical correlation between urban density and surface temperature spikes.",
-      "Visualization: Interactive analytical widgets presenting scenario-based cooling forecasts."
+      "Data Processing: Cleans and aligns environmental and temperature readings across geographic grid cells.",
+      "Regression Pipeline: Measures correlation between building density, albedo, canopy cover, and surface temperature.",
+      "Dashboard UI: Interactive charts comparing baseline heat zones with simulated cooling scenarios.",
     ],
     aiArchitecture: {
-      title: "Geospatial Statistical & ML Modeling",
-      description: "Applies multivariate regression to identify top spatial features contributing to localized heat retention.",
+      title: "Geospatial Regression Modeling",
+      description:
+        "Uses multivariate regression to identify which land-cover factors contribute most to localized heat retention.",
       components: [
-        "Feature Analysis: Surface albedo, vegetative index, building footprint density.",
-        "Scenario Simulator: Computes projected cooling impact of green roof and tree planting interventions."
-      ]
+        "Spatial Features: Surface albedo, vegetation index, and building footprint density.",
+        "Scenario Simulator: Estimates temperature change from green roof and tree-cover adjustments.",
+      ],
     },
     keyDecisions: [
       {
-        decision: "Positioned as a secondary domain project",
-        rationale: "Kept as a demonstrated competence in applied data science and predictive modeling, supporting the primary AI Engineering positioning."
-      }
+        decision: "Grid-Based Spatial Aggregation",
+        rationale:
+          "Aggregating uneven sensor readings into uniform spatial cells makes zone-to-zone comparisons consistent.",
+      },
     ],
     challenges: [
       {
-        challenge: "Normalizing heterogeneous geospatial sensor inputs.",
-        solution: "Constructed standard grid-based spatial aggregation for uniform metric comparison."
-      }
+        challenge: "Aligning mismatched coordinates from different environmental datasets.",
+        solution:
+          "Normalized coordinates onto a standard grid prior to regression fitting.",
+      },
     ],
     results: [
-      "Interactive data visualization platform analyzing urban environmental risk factors.",
-      "Clear scenario modeling for targeted green infrastructure investments."
+      "Interactive dashboard visualizing neighborhood temperature risk factors.",
+      "Clear comparison charts for green infrastructure scenarios.",
     ],
     futureImprovements: [
-      "Integration with satellite imagery via Google Earth Engine API."
-    ]
-  }
+      "Direct satellite thermal layer ingestion via Google Earth Engine.",
+    ],
+  },
 ];
 
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
-    title: "Programming Languages",
-    icon: "Code2",
-    skills: ["Python", "Java", "C", "SQL", "TypeScript", "JavaScript"]
+    title: "Languages",
+    skills: ["Python", "TypeScript", "JavaScript", "SQL", "Java", "C"],
   },
   {
     title: "AI & Machine Learning",
-    icon: "BrainCircuit",
-    skills: ["Machine Learning", "Deep Learning", "Computer Vision", "NLP", "Feature Engineering", "Model Evaluation"]
+    skills: [
+      "Scikit-learn",
+      "TensorFlow",
+      "OpenCV",
+      "Pandas",
+      "NumPy",
+      "Feature Engineering",
+    ],
   },
   {
-    title: "Generative AI & Agentic Systems",
-    icon: "Sparkles",
-    skills: ["Generative AI", "LLM Applications", "AI Agents", "Multi-Agent Systems", "RAG Pipelines", "Prompt Engineering", "Tool Calling", "MCP Architecture"]
+    title: "LLMs & Agent Workflows",
+    skills: [
+      "Google Gemini",
+      "Tool Calling",
+      "Multi-Agent Systems",
+      "RAG Pipelines",
+      "Embeddings & Vector Search",
+      "Prompt Design",
+    ],
   },
   {
-    title: "ML & AI Frameworks",
-    icon: "Cpu",
-    skills: ["TensorFlow", "Scikit-learn", "OpenCV", "Pandas", "NumPy"]
+    title: "Backend & Databases",
+    skills: [
+      "FastAPI",
+      "Node.js",
+      "Flask",
+      "REST APIs",
+      "PostgreSQL",
+      "MySQL",
+      "MongoDB",
+    ],
   },
   {
-    title: "Backend & Systems Engineering",
-    icon: "Server",
-    skills: ["FastAPI", "Flask", "RESTful APIs", "Node.js", "Webhook Architectures", "HMAC Security"]
+    title: "Frontend",
+    skills: ["Next.js", "React", "Tailwind CSS", "React Flow", "HTML5 / CSS3"],
   },
   {
-    title: "Frontend & UI Engineering",
-    icon: "Layout",
-    skills: ["React", "Next.js", "Tailwind CSS", "TypeScript", "HTML5 / CSS3", "Responsive Systems"]
+    title: "Cloud & Tooling",
+    skills: ["Docker", "Google Cloud / Vertex AI", "Git & GitHub", "Vercel", "Render"],
   },
-  {
-    title: "Databases & Persistence",
-    icon: "Database",
-    skills: ["PostgreSQL", "MySQL", "MongoDB", "Vector Databases", "Idempotent Ledger Systems"]
-  },
-  {
-    title: "Cloud, DevOps & Tools",
-    icon: "Cloud",
-    skills: ["Google Cloud Platform", "Vertex AI", "Google Gemini", "Docker", "Git / GitHub", "Vercel", "Render"]
-  }
 ];
 
 export const ACHIEVEMENTS: AchievementItem[] = [
   {
-    title: "National Finale & Top 100 Builders",
+    title: "Top 100 Builders — AI Agent Builder Series (National Finale)",
     issuer: "HiDevs × Google for Developers × AI House",
     date: "2026",
     isFlagship: true,
-    badge: "National Honor",
-    description: "Selected among the Top 100 builders nationwide in the AI Agent Builder Series 2026, advancing to the National Finale. Recognized for architecting practical, production-oriented autonomous AI agent systems.",
-    credentialUrl: "https://github.com/VardhanReddy024"
+    badge: "2026 Recognition",
+    description:
+      "Selected among the top 100 builders nationwide and invited to the National Finale for building end-to-end autonomous agent workflows.",
+    credentialUrl: "https://github.com/VardhanReddy024",
   },
   {
     title: "Top 30 Teams Selection",
     issuer: "Siddharth College National Hackathon",
     date: "2025",
     badge: "Hackathon Finalist",
-    description: "Competed in high-intensity prototype development and advanced to the Top 30 teams for building an intelligent software solution.",
-    credentialUrl: "/certificates/hackaton.jpg"
+    description:
+      "Built a working prototype under hackathon time constraints and placed among the Top 30 teams.",
+    credentialUrl: "/certificates/hackaton.jpg",
   },
   {
     title: "IgniteX-1.0 Innovation Program",
     issuer: "Wadhwani Foundation",
     date: "2025",
     badge: "Innovation Program",
-    description: "Completed 42 hours of rigorous training in tech ideation, rapid prototyping, technical business modeling, and financial planning.",
-    credentialUrl: "/certificates/wadwaniinternship.pdf"
+    description:
+      "Completed 42 hours of training in product ideation, rapid prototyping, business modeling, and financial planning.",
+    credentialUrl: "/certificates/wadwaniinternship.pdf",
   },
   {
     title: "Data Analytics Essentials",
     issuer: "Cisco Networking Academy",
     date: "2024",
     badge: "Certification",
-    description: "Mastered fundamental statistical modeling, data transformations, and exploratory analytics techniques.",
-    credentialUrl: "/certificates/vardhan-datascience-cert.pdf"
-  }
+    description:
+      "Covered statistical analysis, data cleaning, and exploratory data visualization.",
+    credentialUrl: "/certificates/vardhan-datascience-cert.pdf",
+  },
 ];
 
 export const EXPERIENCES: ExperienceItem[] = [
   {
     role: "AI & Data Science Intern",
-    organization: "Practical Internship Program",
+    organization: "2 Months",
     period: "2 Months",
     type: "Internship",
     location: "India",
-    description: "Engineered machine learning pipelines, performed rigorous exploratory data analysis, and developed predictive models for structured datasets.",
+    description:
+      "Built ML pipelines, ran exploratory data analysis, and trained predictive models on structured tabular datasets.",
     highlights: [
-      "Built and evaluated regression and classification models using Scikit-learn and Pandas.",
-      "Engineered feature preprocessing workflows addressing missing values, class imbalances, and data outliers.",
-      "Delivered production-ready Python scripts for automated data validation."
+      "Trained and evaluated regression and classification models with Scikit-learn and Pandas.",
+      "Handled missing values, outliers, and class imbalance during feature preprocessing.",
+      "Wrote reusable Python scripts for automated data checks.",
     ],
-    credentialUrl: "/certificates/datascienceintern.pdf"
+    credentialUrl: "/certificates/datascienceintern.pdf",
   },
   {
-    role: "Software Engineering Simulation",
+    role: "Software Engineering Job Simulation",
     organization: "JPMorgan Chase & Co.",
     period: "Job Simulation",
     type: "Simulation",
     location: "Remote",
-    description: "Participated in engineering simulations addressing financial technology architecture, data feeds, and unit testing.",
+    description:
+      "Worked through financial data feed integration, system architecture exercises, and unit testing.",
     highlights: [
-      "Interfaced with real-time financial data feeds to calculate stock price ratios.",
-      "Implemented automated unit tests ensuring high availability and calculation precision.",
-      "Practiced production Git branch management and code review workflows."
+      "Integrated live financial feed logic to compute stock price ratios.",
+      "Wrote unit tests to verify calculation accuracy and edge cases.",
+      "Practiced Git branch workflows and code review tasks.",
     ],
-    credentialUrl: "/certificates/vardhanjpmorgan.pdf"
+    credentialUrl: "/certificates/vardhanjpmorgan.pdf",
   },
   {
     role: "Technology Job Simulation",
@@ -575,12 +643,13 @@ export const EXPERIENCES: ExperienceItem[] = [
     period: "Job Simulation",
     type: "Simulation",
     location: "Remote",
-    description: "Engaged in technology consulting scenarios focusing on system architecture, cybersecurity posture, and cloud migration.",
+    description:
+      "Completed consulting case tasks covering system architecture, cybersecurity reviews, and cloud migration planning.",
     highlights: [
-      "Evaluated software vulnerabilities and proposed defense-in-depth architectural measures.",
-      "Analyzed cloud infrastructure tradeoffs for enterprise software systems."
+      "Reviewed software security gaps and documented practical mitigations.",
+      "Evaluated cloud infrastructure trade-offs for enterprise workloads.",
     ],
-    credentialUrl: "/certificates/vardhandeloitte.pdf"
+    credentialUrl: "/certificates/vardhandeloitte.pdf",
   },
   {
     role: "Data Visualisation & Analytics Simulation",
@@ -588,80 +657,82 @@ export const EXPERIENCES: ExperienceItem[] = [
     period: "Job Simulation",
     type: "Simulation",
     location: "Remote",
-    description: "Translated complex business requirements into executive data visualizations and strategic insights.",
+    description:
+      "Designed executive dashboards and translated business metrics into clear visual reports.",
     highlights: [
-      "Formulated metric dashboards to highlight revenue leakage and operational bottlenecks.",
-      "Delivered clear technical presentations communicating predictive data insights."
+      "Built metric views highlighting revenue trends and operational bottlenecks.",
+      "Prepared concise visual summaries for stakeholder decisions.",
     ],
-    credentialUrl: "/certificates/vardhantata.pdf"
+    credentialUrl: "/certificates/vardhantata.pdf",
   },
   {
     role: "Core Team Member — Logistics & Outreach",
     organization: "CodeHub Student Developer Community",
-    period: "Active Leadership",
-    type: "Community Leadership",
+    period: "Campus",
+    type: "Leadership",
     location: "Campus",
-    description: "Co-led technical event execution, hackathons, and developer coding sessions to foster peer software engineering talent.",
+    description:
+      "Organized campus hackathons, coding workshops, and technical sessions for student developers.",
     highlights: [
-      "Organized coding competitions and peer development workshops for 200+ students.",
-      "Managed logistics and technical outreach connecting student builders with industry mentors."
-    ]
-  }
+      "Coordinated coding contests and peer workshops for 200+ students.",
+      "Managed event logistics and outreach with mentors and speakers.",
+    ],
+  },
 ];
 
 export const HOW_I_BUILD_AI = [
   {
     step: 1,
     name: "Problem Definition",
-    desc: "Identify whether the problem actually demands an LLM, a multi-agent system, or a classical ML / heuristic model. Avoid using LLMs where deterministic code works best.",
-    tag: "Analysis"
+    desc: "Decide whether the task actually needs an LLM, a multi-step agent, or standard code and classical ML. Avoid calling LLMs where deterministic logic is faster and cheaper.",
+    tag: "Scope",
   },
   {
     step: 2,
-    name: "Data & Knowledge Ingestion",
-    desc: "Clean, normalize, and validate inputs. Set up strict schemas, sliding-window chunking, and document preprocessing.",
-    tag: "Data Ops"
+    name: "Input Cleanup & Schemas",
+    desc: "Normalize payloads, validate types, and parse messy PDFs or images into clean fields before anything reaches a model.",
+    tag: "Data",
   },
   {
     step: 3,
     name: "Model Selection",
-    desc: "Select the optimal model tier (e.g., Gemini 1.5 Flash for low-latency reasoning vs. specialized tabular models for millisecond fraud scoring).",
-    tag: "Inference"
+    desc: "Pick the right tool for the latency budget—such as fast Scikit-learn classifiers for real-time scoring and Gemini for readable explanations.",
+    tag: "Models",
   },
   {
     step: 4,
-    name: "RAG & Knowledge Retrieval",
-    desc: "Formulate dense embeddings, semantic indexing, and grounded context injection to prevent hallucinations and cite factual sources.",
-    tag: "RAG"
+    name: "Retrieval & Grounding",
+    desc: "Chunk documents with overlap, retrieve matching passages via embeddings, and require answers to cite the source excerpts.",
+    tag: "RAG",
   },
   {
     step: 5,
-    name: "Agentic Orchestration",
-    desc: "Build autonomous or supervisor-guided loops with explicit tool calling, transparent reasoning traces, and error-recovery policies.",
-    tag: "Agents"
+    name: "Explicit Tool Use",
+    desc: "Keep agent loops small and inspectable: log every tool call, input, and observation so failures are easy to debug.",
+    tag: "Agents",
   },
   {
     step: 6,
-    name: "Backend APIs & Security",
-    desc: "Wrap AI components in production FastAPI or Node.js services with HMAC webhook verification, rate limiting, and JWT authentication.",
-    tag: "Backend"
+    name: "Backend APIs & Auth",
+    desc: "Wrap workflows in FastAPI or Node.js services with HMAC webhook checks, rate limits, and cookie-based JWT sessions.",
+    tag: "Backend",
   },
   {
     step: 7,
-    name: "Database & Ledgering",
-    desc: "Store raw payloads, embeddings, decision traces, and audit logs with ACID compliance in PostgreSQL or MySQL.",
-    tag: "Persistence"
+    name: "Idempotent Storage",
+    desc: "Use PostgreSQL or MySQL constraints and atomic locks so retried webhooks or concurrent requests never create duplicate records.",
+    tag: "Database",
   },
   {
     step: 8,
-    name: "Frontend User Experience",
-    desc: "Deliver high-clarity Next.js or React interfaces with real-time feedback, interactive network graphs, and explainable decision dials.",
-    tag: "Frontend"
+    name: "Clear Interfaces",
+    desc: "Build Next.js and React views that show entity graphs, risk signals, and decision steps instead of hiding everything behind a chat box.",
+    tag: "Frontend",
   },
   {
     step: 9,
-    name: "Deployment & Monitoring",
-    desc: "Deploy via containerized environments (Docker, Vercel, Render) with structured error logging, latency telemetry, and drift monitoring.",
-    tag: "DevOps"
-  }
+    name: "Deployment & Logs",
+    desc: "Containerize with Docker and ship to Vercel or Render with structured error logging and latency checks.",
+    tag: "Deploy",
+  },
 ];

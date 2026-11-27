@@ -1,134 +1,179 @@
 import React from "react";
 import Link from "next/link";
-import { Github, ExternalLink, ArrowRight, Shield, Sparkles, Cpu, Layers } from "lucide-react";
+import {
+  Github,
+  ExternalLink,
+  ArrowRight,
+  ShieldCheck,
+  Bot,
+  GitBranch,
+  FileSearch,
+  BarChart3,
+} from "lucide-react";
 import { Project } from "@/data/portfolioData";
 
+const DOMAIN_META: Record<
+  string,
+  {
+    label: string;
+    stripeClass: string;
+    pillClass: string;
+    Icon: React.ComponentType<{ className?: string }>;
+  }
+> = {
+  "risklens-ai": {
+    label: "FinTech Fraud Engine",
+    stripeClass: "bg-gradient-to-r from-blue-600 to-indigo-600",
+    pillClass: "bg-blue-50 text-blue-700 border-blue-200/70",
+    Icon: ShieldCheck,
+  },
+  "forensic-lens-ai": {
+    label: "AI Agents",
+    stripeClass: "bg-gradient-to-r from-teal-600 to-cyan-500",
+    pillClass: "bg-teal-50 text-teal-700 border-teal-200/70",
+    Icon: Bot,
+  },
+  "codeatlas-ai": {
+    label: "Multi-Agent System",
+    stripeClass: "bg-gradient-to-r from-indigo-600 to-blue-500",
+    pillClass: "bg-indigo-50 text-indigo-700 border-indigo-200/70",
+    Icon: GitBranch,
+  },
+  neurogenai: {
+    label: "Document RAG",
+    stripeClass: "bg-gradient-to-r from-blue-600 to-teal-500",
+    pillClass: "bg-blue-50 text-blue-700 border-blue-200/70",
+    Icon: FileSearch,
+  },
+  "urban-heat-mitigation-dashboard": {
+    label: "Geospatial Analytics",
+    stripeClass: "bg-gradient-to-r from-slate-700 to-teal-600",
+    pillClass: "bg-slate-100 text-slate-700 border-slate-200",
+    Icon: BarChart3,
+  },
+};
+
 export default function ProjectCard({ project }: { project: Project }) {
-  const getCategoryIcon = (category: string) => {
-    if (category.includes("FinTech")) return <Shield className="h-3.5 w-3.5 text-primary" />;
-    if (category.includes("Forensics") || category.includes("Investigation"))
-      return <Sparkles className="h-3.5 w-3.5 text-accent-emerald" />;
-    if (category.includes("Multi-Agent") || category.includes("Developer"))
-      return <Cpu className="h-3.5 w-3.5 text-accent-violet" />;
-    return <Layers className="h-3.5 w-3.5 text-primary" />;
+  const domain = DOMAIN_META[project.id] || {
+    label: project.badge,
+    stripeClass: "bg-gradient-to-r from-blue-600 to-teal-500",
+    pillClass: "bg-blue-50 text-blue-700 border-blue-200/70",
+    Icon: ShieldCheck,
   };
+  const DomainIcon = domain.Icon;
 
   return (
-    <div className="group relative flex flex-col justify-between rounded-xl border border-surface-border bg-surface/50 p-6 transition-all hover:border-slate-600/80 hover:bg-surface/80 hover:shadow-lg hover:shadow-black/40">
-      <div>
-        {/* Top Meta Bar */}
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center space-x-2">
-            <span className="flex items-center space-x-1.5 rounded-full border border-surface-border bg-surface-light px-2.5 py-0.5 text-[11px] font-medium text-slate-300">
-              {getCategoryIcon(project.category)}
-              <span>{project.category.split("/")[0].trim()}</span>
+    <div className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-enterprise transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-enterprise-hover">
+      {/* Top Domain Accent Stripe */}
+      <div className={`h-1 w-full ${domain.stripeClass}`} />
+
+      <div className="flex flex-1 flex-col justify-between p-6">
+        <div>
+          {/* Top Meta Bar */}
+          <div className="flex items-center justify-between gap-2">
+            <span
+              className={`inline-flex items-center space-x-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${domain.pillClass}`}
+            >
+              <DomainIcon className="h-3.5 w-3.5" />
+              <span>{domain.label}</span>
             </span>
-            {project.badge && (
-              <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${
-                project.heroProject
-                  ? "border border-primary/40 bg-primary/10 text-primary"
-                  : "border border-slate-700 bg-surface-light/80 text-muted"
-              }`}>
-                {project.badge}
-              </span>
-            )}
+
+            <div className="flex items-center space-x-1">
+              {project.githubUrl && (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-lg p-1.5 text-slate-500 transition-colors hover:bg-slate-100 hover:text-[#0F172A]"
+                  aria-label={`${project.title} GitHub repository`}
+                >
+                  <Github className="h-4 w-4" />
+                </a>
+              )}
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-lg p-1.5 text-slate-500 transition-colors hover:bg-slate-100 hover:text-blue-600"
+                  aria-label={`${project.title} live demo`}
+                >
+                  <ExternalLink className="h-4 w-4" />
+                </a>
+              )}
+            </div>
           </div>
 
-          <div className="flex items-center space-x-1.5">
-            {project.githubUrl && (
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded p-1.5 text-muted transition-colors hover:bg-surface-light hover:text-white"
-                aria-label={`${project.title} GitHub repository`}
-              >
-                <Github className="h-4 w-4" />
-              </a>
-            )}
-            {project.liveUrl && (
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded p-1.5 text-muted transition-colors hover:bg-surface-light hover:text-primary"
-                aria-label={`${project.title} live demo`}
-              >
-                <ExternalLink className="h-4 w-4" />
-              </a>
-            )}
-          </div>
-        </div>
-
-        {/* Title and Subtitle */}
-        <h3 className="mt-4 text-lg font-semibold tracking-tight text-white group-hover:text-primary transition-colors">
-          <Link href={`/projects/${project.slug}`}>
-            {project.title}
-          </Link>
-        </h3>
-        <p className="mt-1 text-xs font-medium text-primary/90">
-          {project.subtitle}
-        </p>
-
-        {/* Value Proposition */}
-        <p className="mt-3 text-xs leading-relaxed text-slate-300">
-          {project.valueProposition}
-        </p>
-
-        {/* Architecture Highlights */}
-        <div className="mt-4 space-y-1.5 border-t border-surface-border/60 pt-3">
-          <p className="text-[10px] font-semibold uppercase tracking-wider text-subtle">
-            Architecture Highlights
+          {/* Title & Subtitle */}
+          <h3 className="mt-4 text-lg font-semibold tracking-tight text-[#0F172A]">
+            <Link
+              href={`/projects/${project.slug}`}
+              className="transition-colors group-hover:text-blue-600"
+            >
+              {project.title}
+            </Link>
+          </h3>
+          <p className="mt-0.5 text-sm font-medium text-blue-600">
+            {project.subtitle}
           </p>
-          <ul className="space-y-1 text-[11px] text-muted">
+
+          {/* Description */}
+          <p className="mt-3 text-sm leading-relaxed text-slate-600">
+            {project.description}
+          </p>
+
+          {/* Highlights */}
+          <ul className="mt-4 space-y-2 border-t border-slate-100 pt-4 text-xs leading-relaxed text-slate-600">
             {project.architectureHighlights.slice(0, 3).map((item, idx) => (
-              <li key={idx} className="flex items-start space-x-1.5">
-                <span className="mt-1 h-1 w-1 rounded-full bg-primary flex-shrink-0" />
-                <span className="line-clamp-1">{item}</span>
+              <li key={idx} className="flex items-start space-x-2">
+                <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-teal-600" />
+                <span>{item}</span>
               </li>
             ))}
           </ul>
         </div>
+
+        {/* Tech Stack Tags */}
+        <div className="mt-6 border-t border-slate-100 pt-4">
+          <div className="flex flex-wrap gap-1.5">
+            {project.techStack.slice(0, 5).map((tech) => (
+              <span
+                key={tech}
+                className="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-xs text-slate-700"
+              >
+                {tech}
+              </span>
+            ))}
+            {project.techStack.length > 5 && (
+              <span className="rounded-md bg-slate-100 px-2 py-1 font-mono text-xs text-slate-500">
+                +{project.techStack.length - 5}
+              </span>
+            )}
+          </div>
+        </div>
       </div>
 
-      {/* Tech Stack & CTA */}
-      <div className="mt-6 border-t border-surface-border/60 pt-4">
-        <div className="flex flex-wrap gap-1.5">
-          {project.techStack.slice(0, 5).map((tech) => (
-            <span
-              key={tech}
-              className="rounded bg-surface-light px-2 py-0.5 text-[10px] font-mono text-slate-300"
-            >
-              {tech}
-            </span>
-          ))}
-          {project.techStack.length > 5 && (
-            <span className="rounded bg-surface-light px-1.5 py-0.5 text-[10px] font-mono text-subtle">
-              +{project.techStack.length - 5}
-            </span>
-          )}
-        </div>
+      {/* Footer CTA Bar */}
+      <div className="flex items-center justify-between border-t border-slate-200/80 bg-slate-50/80 px-6 py-3.5">
+        <Link
+          href={`/projects/${project.slug}`}
+          className="inline-flex items-center space-x-1.5 text-xs font-semibold text-[#0F172A] transition-colors hover:text-blue-600"
+        >
+          <span>Read Technical Case Study</span>
+          <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+        </Link>
 
-        <div className="mt-4 flex items-center justify-between pt-1">
-          <Link
-            href={`/projects/${project.slug}`}
-            className="inline-flex items-center space-x-1 text-xs font-semibold text-primary transition-colors hover:text-primary-hover"
+        {project.liveUrl && (
+          <a
+            href={project.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center space-x-1 text-xs font-semibold text-blue-600 hover:text-blue-700"
           >
-            <span>Read Technical Case Study</span>
-            <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
-          </Link>
-
-          {project.liveUrl && (
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[11px] font-medium text-slate-400 hover:text-white"
-            >
-              Live Demo ↗
-            </a>
-          )}
-        </div>
+            <span>Live Demo</span>
+            <ExternalLink className="h-3 w-3" />
+          </a>
+        )}
       </div>
     </div>
   );

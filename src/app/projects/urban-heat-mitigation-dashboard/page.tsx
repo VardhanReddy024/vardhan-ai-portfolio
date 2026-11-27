@@ -2,171 +2,202 @@ import type { Metadata } from "next";
 import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import {
-  Github,
-  ArrowLeft,
-  Layers,
-  Thermometer,
-  Trees,
-  CheckCircle2,
-  AlertTriangle,
-  BarChart3,
-  MapPin,
-} from "lucide-react";
+import { Github, ArrowLeft } from "lucide-react";
 import { PROJECTS, PERSONAL_INFO } from "@/data/portfolioData";
 import { ProjectJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
-  title: "Urban Heat Mitigation Dashboard Case Study — Geospatial Analytics & Climate AI",
+  title: "Urban Heat Mitigation Dashboard — Case Study",
   description:
-    "Technical case study of Urban Heat Mitigation Dashboard: environmental data science, geospatial surface temperature modeling, and predictive canopy intervention analytics.",
+    "Case study of Urban Heat Mitigation Dashboard: geospatial surface temperature analysis and cooling scenario modeling.",
   alternates: {
     canonical: `${PERSONAL_INFO.siteUrl}/projects/urban-heat-mitigation-dashboard`,
   },
 };
 
 export default function UrbanHeatDashboardPage() {
-  const project = PROJECTS.find((p) => p.slug === "urban-heat-mitigation-dashboard");
+  const project = PROJECTS.find(
+    (p) => p.slug === "urban-heat-mitigation-dashboard"
+  );
   if (!project) notFound();
 
   return (
-    <article className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8 space-y-12">
+    <article>
       <ProjectJsonLd project={project} />
 
-      {/* Back Link */}
-      <Link
-        href="/projects"
-        className="inline-flex items-center space-x-1.5 text-xs font-mono text-muted hover:text-primary transition-colors"
-      >
-        <ArrowLeft className="h-3.5 w-3.5" />
-        <span>Back to Projects Catalog</span>
-      </Link>
-
-      {/* Header & Meta */}
-      <header className="border-b border-surface-border/60 pb-8 space-y-4">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-full border border-accent-emerald/40 bg-accent-emerald/10 px-2.5 py-0.5 font-mono text-xs font-semibold text-accent-emerald">
-            {project.badge}
-          </span>
-          <span className="rounded-full border border-surface-border bg-surface-light px-2.5 py-0.5 font-mono text-xs text-muted">
-            {project.category}
-          </span>
-        </div>
-
-        <h1 className="text-3xl font-bold tracking-tight text-white sm:text-5xl">
-          {project.title}
-        </h1>
-
-        <p className="text-base font-medium text-accent-emerald sm:text-lg">
-          {project.subtitle}
-        </p>
-
-        <p className="text-sm leading-relaxed text-slate-300">
-          {project.valueProposition}
-        </p>
-
-        {/* Action Buttons */}
-        <div className="flex flex-wrap items-center gap-3 pt-2">
-          <a
-            href={project.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center space-x-2 rounded-lg border border-surface-border bg-surface-light px-4 py-2 text-xs font-medium text-slate-200 hover:text-white transition-colors"
+      {/* Header Band */}
+      <div className="relative overflow-hidden border-b border-slate-200/80 bg-[#F8FAFC]">
+        <div className="hero-mesh pointer-events-none absolute inset-0" />
+        <div className="dot-grid-masked pointer-events-none absolute inset-0 opacity-25" />
+        <header className="relative mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 space-y-5">
+          <Link
+            href="/projects"
+            className="inline-flex items-center space-x-1.5 text-xs font-medium text-slate-600 hover:text-[#0F172A] transition-colors"
           >
-            <Github className="h-3.5 w-3.5" />
-            <span>View Source Repository</span>
-          </a>
-        </div>
-      </header>
+            <ArrowLeft className="h-3.5 w-3.5" />
+            <span>Back to projects</span>
+          </Link>
 
-      {/* Tech Stack */}
-      <section aria-labelledby="tech-stack-title" className="rounded-xl border border-surface-border bg-surface/40 p-5">
-        <h2 id="tech-stack-title" className="text-xs font-mono uppercase tracking-wider text-slate-400">
-          Applied Technologies
-        </h2>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {project.techStack.map((tech) => (
-            <span
-              key={tech}
-              className="rounded-md border border-surface-border bg-surface-light px-3 py-1 font-mono text-xs text-slate-200"
-            >
-              {tech}
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="rounded-full border border-teal-200/70 bg-teal-50 px-2.5 py-0.5 font-mono text-xs font-medium text-teal-700">
+              {project.badge}
             </span>
-          ))}
-        </div>
-      </section>
-
-      {/* Problem & Why It Matters */}
-      <section className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        <div className="rounded-xl border border-surface-border bg-surface/40 p-6">
-          <div className="flex items-center space-x-2 text-accent-amber font-semibold text-sm">
-            <AlertTriangle className="h-4 w-4" />
-            <h3>The Problem</h3>
+            <span className="rounded-full border border-slate-200 bg-white px-2.5 py-0.5 font-mono text-xs text-slate-600">
+              {project.category}
+            </span>
           </div>
-          <p className="mt-3 text-xs leading-relaxed text-slate-300">
-            {project.problem}
+
+          <h1 className="text-3xl font-bold tracking-tight text-[#0F172A] sm:text-4xl">
+            {project.title}
+          </h1>
+
+          <p className="text-base font-medium text-blue-600 sm:text-lg">
+            {project.subtitle}
           </p>
-        </div>
 
-        <div className="rounded-xl border border-surface-border bg-surface/40 p-6">
-          <div className="flex items-center space-x-2 text-accent-emerald font-semibold text-sm">
-            <CheckCircle2 className="h-4 w-4" />
-            <h3>Why It Matters</h3>
-          </div>
-          <p className="mt-3 text-xs leading-relaxed text-slate-300">
-            {project.whyItMatters}
+          <p className="max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base">
+            {project.valueProposition}
           </p>
+
+          <div className="flex flex-wrap items-center gap-3 pt-2">
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center space-x-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-[#0F172A] shadow-sm transition-colors hover:border-slate-300 hover:bg-slate-50"
+            >
+              <Github className="h-4 w-4 text-slate-600" />
+              <span>View Source</span>
+            </a>
+          </div>
+        </header>
+      </div>
+
+      {/* Main Content */}
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 space-y-12">
+        {/* Tech Stack */}
+        <section
+          aria-labelledby="tech-stack-title"
+          className="rounded-2xl border border-slate-200 bg-white p-6 shadow-enterprise"
+        >
+          <h2
+            id="tech-stack-title"
+            className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500"
+          >
+            Tech Stack
+          </h2>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {project.techStack.map((tech) => (
+              <span
+                key={tech}
+                className="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-xs text-slate-700"
+              >
+                {tech}
+              </span>
+            ))}
+          </div>
+        </section>
+
+        {/* Problem & Why It Matters */}
+        <section className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-enterprise space-y-2">
+            <h2 className="text-sm font-semibold text-[#0F172A]">
+              The Problem
+            </h2>
+            <p className="text-sm leading-relaxed text-slate-600">
+              {project.problem}
+            </p>
+          </div>
+
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-enterprise space-y-2">
+            <h2 className="text-sm font-semibold text-[#0F172A]">
+              Why It Matters
+            </h2>
+            <p className="text-sm leading-relaxed text-slate-600">
+              {project.whyItMatters}
+            </p>
+          </div>
+        </section>
+
+        {/* Analytical Pipeline */}
+        <section
+          aria-labelledby="solution-title"
+          className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-enterprise space-y-5"
+        >
+          <h2
+            id="solution-title"
+            className="text-xl font-bold tracking-tight text-[#0F172A]"
+          >
+            Modeling &amp; Pipeline
+          </h2>
+          <p className="max-w-3xl text-sm leading-relaxed text-slate-600">
+            {project.solution}
+          </p>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-1">
+              <span className="font-mono text-xs font-medium text-teal-700">
+                1. Spatial Grid Aggregation
+              </span>
+              <p className="text-xs leading-relaxed text-slate-600">
+                Normalizes uneven sensor and geographic temperature readings
+                into grid cells.
+              </p>
+            </div>
+            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-1">
+              <span className="font-mono text-xs font-medium text-teal-700">
+                2. Regression Modeling
+              </span>
+              <p className="text-xs leading-relaxed text-slate-600">
+                Correlates building density, surface albedo, and canopy cover
+                with heat anomalies.
+              </p>
+            </div>
+            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-1">
+              <span className="font-mono text-xs font-medium text-teal-700">
+                3. Scenario Comparison
+              </span>
+              <p className="text-xs leading-relaxed text-slate-600">
+                Estimates temperature reduction from green cover and reflective
+                roof changes.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Results */}
+        <section
+          aria-labelledby="results-title"
+          className="rounded-2xl border border-slate-200 bg-white p-6 shadow-enterprise space-y-3"
+        >
+          <h2
+            id="results-title"
+            className="text-base font-semibold text-[#0F172A]"
+          >
+            Results
+          </h2>
+          <ul className="space-y-2 text-sm text-slate-600">
+            {project.results.map((res, idx) => (
+              <li key={idx} className="flex items-start space-x-2">
+                <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-teal-600" />
+                <span>{res}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* Footer Navigation */}
+        <div className="border-t border-slate-200 pt-6 flex justify-between items-center text-sm">
+          <Link href="/projects" className="text-slate-600 hover:text-[#0F172A]">
+            ← All projects
+          </Link>
+          <Link
+            href="/projects/risklens-ai"
+            className="font-semibold text-blue-600 hover:text-blue-700 hover:underline"
+          >
+            Flagship: RiskLens AI →
+          </Link>
         </div>
-      </section>
-
-      {/* Engineering Solution */}
-      <section aria-labelledby="solution-title" className="rounded-xl border border-surface-border bg-surface/40 p-6 sm:p-8 space-y-4">
-        <h2 id="solution-title" className="text-lg font-bold text-white tracking-tight">
-          Analytical Architecture & Modeling
-        </h2>
-        <p className="text-xs leading-relaxed text-slate-300 sm:text-sm">
-          {project.solution}
-        </p>
-
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 mt-4">
-          <div className="rounded-lg border border-surface-border bg-surface-light/40 p-4 space-y-1">
-            <span className="text-[11px] font-semibold text-accent-emerald font-mono">1. Spatial Grid Ingestion</span>
-            <p className="text-xs text-slate-300">Normalizes heterogeneous sensor and geographical temperature measurements.</p>
-          </div>
-          <div className="rounded-lg border border-surface-border bg-surface-light/40 p-4 space-y-1">
-            <span className="text-[11px] font-semibold text-accent-emerald font-mono">2. Multivariate Regression</span>
-            <p className="text-xs text-slate-300">Correlates building density, surface albedo, and canopy ratios with temperature anomalies.</p>
-          </div>
-          <div className="rounded-lg border border-surface-border bg-surface-light/40 p-4 space-y-1">
-            <span className="text-[11px] font-semibold text-accent-emerald font-mono">3. Mitigation Simulation</span>
-            <p className="text-xs text-slate-300">Computes estimated cooling efficacy for targeted vegetative and reflective infrastructure.</p>
-          </div>
-        </div>
-      </section>
-
-      {/* Results */}
-      <section aria-labelledby="results-title" className="rounded-xl border border-surface-border bg-surface/40 p-6 space-y-3">
-        <h2 id="results-title" className="text-base font-bold text-white tracking-tight">
-          Demonstrated Outcomes
-        </h2>
-        <ul className="space-y-2 text-xs text-slate-300">
-          {project.results.map((res, idx) => (
-            <li key={idx} className="flex items-start space-x-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent-emerald flex-shrink-0 mt-1.5" />
-              <span>{res}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* Footer Navigation */}
-      <div className="border-t border-surface-border/60 pt-6 flex justify-between items-center text-xs">
-        <Link href="/projects" className="text-muted hover:text-primary">
-          ← All Projects Catalog
-        </Link>
-        <Link href="/projects/risklens-ai" className="text-primary hover:underline">
-          Flagship: RiskLens AI →
-        </Link>
       </div>
     </article>
   );

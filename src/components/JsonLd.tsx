@@ -12,14 +12,11 @@ export function PersonJsonLd() {
         givenName: "Vardhan Kumar Reddy",
         familyName: "RamiReddy",
         alternateName: ["Vardhan Reddy", "Vardhan Kumar Reddy", "VardhanReddy024"],
-        jobTitle: "AI Engineer",
+        jobTitle: PERSONAL_INFO.primaryRole,
         description: PERSONAL_INFO.heroDescription,
         url: PERSONAL_INFO.siteUrl,
         image: `${PERSONAL_INFO.siteUrl}/profile.png`,
-        sameAs: [
-          PERSONAL_INFO.linkedin,
-          PERSONAL_INFO.github
-        ],
+        sameAs: [PERSONAL_INFO.linkedin, PERSONAL_INFO.github],
         knowsAbout: [
           "Artificial Intelligence",
           "Generative AI",
@@ -35,29 +32,30 @@ export function PersonJsonLd() {
           "PostgreSQL",
           "Docker",
           "Computer Vision",
-          "Software Engineering"
+          "Software Engineering",
         ],
         alumniOf: {
           "@type": "EducationalOrganization",
-          name: "B.Tech in Artificial Intelligence & Data Science"
+          name: "B.Tech in Artificial Intelligence & Data Science",
         },
         address: {
           "@type": "PostalAddress",
           addressRegion: "Andhra Pradesh",
-          addressCountry: "India"
-        }
+          addressCountry: "India",
+        },
       },
       {
         "@type": "WebSite",
         "@id": `${PERSONAL_INFO.siteUrl}#website`,
         url: PERSONAL_INFO.siteUrl,
-        name: `${PERSONAL_INFO.fullName} | AI Engineer`,
-        description: "Official engineering portfolio of Vardhan Kumar Reddy RamiReddy — AI Engineer specializing in Generative AI, AI Agents, Machine Learning, and Production Software Engineering.",
+        name: `${PERSONAL_INFO.fullName} | ${PERSONAL_INFO.primaryRole}`,
+        description:
+          "Portfolio of Vardhan Kumar Reddy RamiReddy — AI & Software Engineer building practical AI agents, fraud detection pipelines, and full-stack web applications.",
         publisher: {
-          "@id": `${PERSONAL_INFO.siteUrl}#person`
-        }
-      }
-    ]
+          "@id": `${PERSONAL_INFO.siteUrl}#person`,
+        },
+      },
+    ],
   };
 
   return (
@@ -81,8 +79,8 @@ export function ProjectJsonLd({ project }: { project: Project }) {
     author: {
       "@type": "Person",
       name: PERSONAL_INFO.fullName,
-      url: PERSONAL_INFO.siteUrl
-    }
+      url: PERSONAL_INFO.siteUrl,
+    },
   };
 
   return (

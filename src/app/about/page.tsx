@@ -2,23 +2,13 @@ import type { Metadata } from "next";
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  FileDown,
-  ArrowRight,
-  Terminal,
-  ShieldCheck,
-  Cpu,
-  BrainCircuit,
-  Database,
-  Layers,
-  GraduationCap,
-} from "lucide-react";
+import { FileDown, ArrowRight, GraduationCap, MapPin } from "lucide-react";
 import { PERSONAL_INFO } from "@/data/portfolioData";
 
 export const metadata: Metadata = {
-  title: "About & Engineering Philosophy",
+  title: "About",
   description:
-    "Professional story and engineering philosophy of Vardhan Kumar Reddy RamiReddy — final-year B.Tech in AI & Data Science building production AI agents, RAG, and software systems.",
+    "Background and engineering approach of Vardhan Kumar Reddy RamiReddy — final-year B.Tech AI & Data Science undergraduate.",
   alternates: {
     canonical: `${PERSONAL_INFO.siteUrl}/about`,
   },
@@ -26,118 +16,171 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8 space-y-12">
-      {/* Header */}
-      <div className="border-b border-surface-border/60 pb-8">
-        <div className="flex items-center space-x-2 text-xs font-mono uppercase tracking-wider text-primary">
-          <Terminal className="h-4 w-4" />
-          <span>Professional Profile & Engineering Philosophy</span>
-        </div>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-          About Me
-        </h1>
-        <p className="mt-2 text-sm text-primary font-medium">
-          {PERSONAL_INFO.fullName} • {PERSONAL_INFO.primaryRole}
-        </p>
-      </div>
-
-      {/* Main Narrative with Photo */}
-      <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:items-start">
-        <div className="md:col-span-8 space-y-5 text-sm leading-relaxed text-slate-300">
-          <p>
-            I am a final-year Artificial Intelligence & Data Science student preparing to transition into high-impact <strong className="text-white">AI Engineer</strong> and <strong className="text-white">Software Engineer</strong> roles. My engineering focus centers on turning modern AI models into dependable, production-grade applications that operate reliably under real-world constraints.
+    <div>
+      {/* Header Band */}
+      <div className="relative overflow-hidden border-b border-slate-200/80 bg-[#F8FAFC]">
+        <div className="hero-mesh pointer-events-none absolute inset-0" />
+        <div className="dot-grid-masked pointer-events-none absolute inset-0 opacity-25" />
+        <div className="relative mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+          <span className="inline-flex items-center rounded-full border border-blue-200/70 bg-blue-50 px-2.5 py-0.5 font-mono text-[11px] font-medium text-blue-700">
+            About
+          </span>
+          <h1 className="mt-2.5 text-3xl font-bold tracking-tight text-[#0F172A] sm:text-4xl">
+            About Me
+          </h1>
+          <p className="mt-2 text-sm text-slate-600 sm:text-base">
+            {PERSONAL_INFO.fullName} • {PERSONAL_INFO.primaryRole}
           </p>
-
-          <p>
-            Rather than stopping at superficial API integrations or Jupyter notebook demonstrations, I build end-to-end systems. This involves designing autonomous AI agents with transparent reasoning traces, constructing RAG pipelines with semantic retrieval guardrails, and enforcing backend security boundaries like HMAC webhook authentication and idempotent database state transitions.
-          </p>
-
-          <p>
-            My flagship projects—such as <strong className="text-white">RiskLens AI</strong> for real-time financial fraud intelligence, <strong className="text-white">Forensic Lens AI</strong> for multi-modal digital investigation, and <strong className="text-white">CodeAtlas AI</strong> for multi-agent software auditing—reflect my commitment to architectures that combine computational precision with practical utility.
-          </p>
-
-          <div className="pt-2">
-            <a
-              href={PERSONAL_INFO.resumeUrl}
-              download
-              className="inline-flex items-center space-x-2 rounded-lg bg-primary px-4 py-2.5 text-xs font-semibold text-background hover:bg-primary-hover transition-colors shadow-md shadow-primary/20"
-            >
-              <FileDown className="h-4 w-4" />
-              <span>Download Complete Resume</span>
-            </a>
-          </div>
-        </div>
-
-        {/* Profile Sidebar */}
-        <div className="md:col-span-4 rounded-xl border border-surface-border bg-surface/50 p-4 space-y-4">
-          <div className="relative h-52 w-full overflow-hidden rounded-lg border border-surface-border bg-surface-light">
-            <Image
-              src="/profile.png"
-              alt={PERSONAL_INFO.fullName}
-              fill
-              sizes="(max-width: 768px) 100vw, 240px"
-              className="object-cover object-top"
-            />
-          </div>
-
-          <div className="space-y-2 text-xs font-mono">
-            <div className="flex items-center space-x-2 text-slate-300">
-              <GraduationCap className="h-4 w-4 text-primary flex-shrink-0" />
-              <span>B.Tech in AI & Data Science</span>
-            </div>
-            <div className="flex items-center space-x-2 text-slate-300">
-              <Terminal className="h-4 w-4 text-accent-emerald flex-shrink-0" />
-              <span>Location: Andhra Pradesh, India</span>
-            </div>
-          </div>
         </div>
       </div>
 
-      {/* Core Engineering Principles */}
-      <section aria-labelledby="principles-title" className="rounded-xl border border-surface-border bg-surface/40 p-6 sm:p-8 space-y-6">
-        <h2 id="principles-title" className="text-lg font-bold text-white tracking-tight">
-          How I Approach Software & AI Engineering
-        </h2>
-
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <div className="rounded-lg border border-surface-border bg-surface-light/40 p-4 space-y-2">
-            <span className="text-xs font-semibold text-primary font-mono block">
-              1. Deterministic Over Hype
-            </span>
-            <p className="text-xs leading-relaxed text-slate-300">
-              Never use an LLM where deterministic mathematical logic, tabular models, or rule engines are faster, cheaper, and strictly predictable.
+      {/* Main Content */}
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 space-y-14">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:items-start">
+          <div className="md:col-span-8 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-enterprise space-y-5 text-sm leading-relaxed text-slate-600 sm:text-base">
+            <p>
+              I&apos;m a final-year B.Tech Artificial Intelligence &amp; Data
+              Science undergraduate preparing for{" "}
+              <strong className="font-semibold text-[#0F172A]">
+                AI Engineer
+              </strong>
+              ,{" "}
+              <strong className="font-semibold text-[#0F172A]">
+                ML Engineer
+              </strong>
+              , and{" "}
+              <strong className="font-semibold text-[#0F172A]">
+                Software Engineering
+              </strong>{" "}
+              roles. My focus is on turning LLM reasoning and machine learning
+              models into reliable backend systems.
             </p>
+
+            <p>
+              Rather than stopping at standalone notebooks or thin API
+              wrappers, I build full-stack applications around the
+              models—covering webhook signature checks, idempotent database
+              writes, logged agent tool calls, and clear user interfaces.
+            </p>
+
+            <p>
+              Projects like{" "}
+              <strong className="font-semibold text-[#0F172A]">
+                RiskLens AI
+              </strong>{" "}
+              (payment fraud scoring and investigation),{" "}
+              <strong className="font-semibold text-[#0F172A]">
+                Forensic Lens AI
+              </strong>{" "}
+              (digital evidence analysis), and{" "}
+              <strong className="font-semibold text-[#0F172A]">
+                CodeAtlas AI
+              </strong>{" "}
+              (multi-agent codebase auditing) reflect how I combine
+              deterministic backend code with targeted AI workflows.
+            </p>
+
+            <div className="pt-2">
+              <a
+                href={PERSONAL_INFO.resumeUrl}
+                download
+                className="inline-flex items-center space-x-2 rounded-lg bg-[#0F172A] px-4 py-2.5 text-sm font-medium text-white shadow-sm shadow-slate-900/15 transition-colors hover:bg-blue-600"
+              >
+                <FileDown className="h-4 w-4" />
+                <span>Download Resume</span>
+              </a>
+            </div>
           </div>
 
-          <div className="rounded-lg border border-surface-border bg-surface-light/40 p-4 space-y-2">
-            <span className="text-xs font-semibold text-accent-emerald font-mono block">
-              2. Traceability & Guardrails
-            </span>
-            <p className="text-xs leading-relaxed text-slate-300">
-              Every autonomous agent must expose a structured reasoning trace (thought → tool → observation) to eliminate silent failures and hallucinations.
-            </p>
-          </div>
+          {/* Layered Portrait Sidebar */}
+          <div className="md:col-span-4 space-y-5">
+            <div className="relative w-full max-w-[280px]">
+              <div className="pointer-events-none absolute -inset-2.5 -rotate-2 rounded-2xl border border-blue-200/50 bg-gradient-to-tr from-blue-100/80 via-indigo-50/70 to-teal-50/70" />
+              <div className="relative rounded-2xl border border-slate-200/90 bg-gradient-to-b from-slate-100 to-blue-50/70 p-2 shadow-md">
+                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-white">
+                  <Image
+                    src="/profile.png"
+                    alt={PERSONAL_INFO.fullName}
+                    fill
+                    sizes="(max-width: 768px) 270px, 270px"
+                    className="object-cover object-top"
+                  />
+                </div>
+              </div>
+            </div>
 
-          <div className="rounded-lg border border-surface-border bg-surface-light/40 p-4 space-y-2">
-            <span className="text-xs font-semibold text-accent-violet font-mono block">
-              3. Full-Stack Ownership
-            </span>
-            <p className="text-xs leading-relaxed text-slate-300">
-              An AI system is only as good as its data ingestion, database idempotency, API security, and the ergonomics of its user interface.
-            </p>
+            <div className="max-w-[280px] space-y-2.5 rounded-2xl border border-slate-200 bg-white p-4 text-xs text-slate-600 shadow-enterprise">
+              <div className="flex items-center space-x-2.5">
+                <GraduationCap className="h-4 w-4 text-blue-600 flex-shrink-0" />
+                <span>B.Tech AI &amp; Data Science (2027)</span>
+              </div>
+              <div className="flex items-center space-x-2.5">
+                <MapPin className="h-4 w-4 text-teal-600 flex-shrink-0" />
+                <span>{PERSONAL_INFO.location}</span>
+              </div>
+            </div>
           </div>
         </div>
-      </section>
 
-      {/* Navigation to Experience & Projects */}
-      <div className="border-t border-surface-border/60 pt-6 flex flex-wrap justify-between items-center gap-4 text-xs">
-        <Link href="/projects" className="inline-flex items-center space-x-1 text-primary hover:underline">
-          <span>Explore Built Systems</span>
-          <ArrowRight className="h-3 w-3" />
-        </Link>
-        <Link href="/experience" className="inline-flex items-center space-x-1 text-slate-300 hover:text-white">
-          <span>View Experience & Honors →</span>
-        </Link>
+        {/* Engineering Principles */}
+        <section aria-labelledby="principles-title" className="space-y-5">
+          <h2
+            id="principles-title"
+            className="text-xl font-bold tracking-tight text-[#0F172A]"
+          >
+            Engineering Principles
+          </h2>
+
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-enterprise space-y-2 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-enterprise-hover">
+              <span className="inline-flex rounded-full border border-blue-200/70 bg-blue-50 px-2.5 py-0.5 font-mono text-[11px] font-medium text-blue-700">
+                01. Deterministic first
+              </span>
+              <p className="pt-1 text-sm leading-relaxed text-slate-600">
+                Use standard code, rules, or fast tabular ML wherever an LLM
+                isn&apos;t needed. Reserve LLM calls for unstructured inputs and
+                explanations.
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-enterprise space-y-2 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-enterprise-hover">
+              <span className="inline-flex rounded-full border border-teal-200/70 bg-teal-50 px-2.5 py-0.5 font-mono text-[11px] font-medium text-teal-700">
+                02. Inspectable traces
+              </span>
+              <p className="pt-1 text-sm leading-relaxed text-slate-600">
+                Log tool calls, inputs, and retrieved sources so users can see
+                why an agent reached a conclusion instead of guessing.
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-enterprise space-y-2 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-enterprise-hover">
+              <span className="inline-flex rounded-full border border-indigo-200/70 bg-indigo-50 px-2.5 py-0.5 font-mono text-[11px] font-medium text-indigo-700">
+                03. End-to-end ownership
+              </span>
+              <p className="pt-1 text-sm leading-relaxed text-slate-600">
+                An AI feature only works as well as its input validation,
+                database locks, authentication, and frontend clarity.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Bottom Links */}
+        <div className="border-t border-slate-200 pt-6 flex flex-wrap justify-between items-center gap-4 text-sm">
+          <Link
+            href="/projects"
+            className="inline-flex items-center space-x-1 font-semibold text-blue-600 hover:text-blue-700 hover:underline"
+          >
+            <span>Explore projects</span>
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+          <Link
+            href="/experience"
+            className="text-slate-600 hover:text-[#0F172A] transition-colors"
+          >
+            View experience &amp; honors →
+          </Link>
+        </div>
       </div>
     </div>
   );

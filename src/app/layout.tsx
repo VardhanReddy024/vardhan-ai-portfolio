@@ -19,7 +19,7 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#080c14",
+  themeColor: "#F8FAFC",
   width: "device-width",
   initialScale: 1,
 };
@@ -27,11 +27,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(PERSONAL_INFO.siteUrl),
   title: {
-    default: "Vardhan Kumar Reddy RamiReddy | AI Engineer",
+    default: "Vardhan Kumar Reddy RamiReddy | AI & Software Engineer",
     template: "%s | Vardhan Kumar Reddy RamiReddy",
   },
   description:
-    "Vardhan Kumar Reddy RamiReddy — AI Engineer building Generative AI, AI Agents, Machine Learning and software engineering projects.",
+    "Vardhan Kumar Reddy RamiReddy — AI & Software Engineer building practical AI agents, fraud detection pipelines, and full-stack web applications.",
   keywords: [
     "Vardhan Kumar Reddy RamiReddy",
     "Vardhan Kumar Reddy Rami Reddy",
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     "CodeAtlas AI",
     "Python",
     "FastAPI",
-    "Next.js"
+    "Next.js",
   ],
   authors: [{ name: PERSONAL_INFO.fullName, url: PERSONAL_INFO.siteUrl }],
   creator: PERSONAL_INFO.fullName,
@@ -62,24 +62,24 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: PERSONAL_INFO.siteUrl,
-    title: "Vardhan Kumar Reddy RamiReddy | AI Engineer",
+    title: "Vardhan Kumar Reddy RamiReddy | AI & Software Engineer",
     description:
-      "Vardhan Kumar Reddy RamiReddy — AI Engineer building Generative AI, AI Agents, Machine Learning and software engineering projects.",
-    siteName: "Vardhan Kumar Reddy RamiReddy Portfolio",
+      "Vardhan Kumar Reddy RamiReddy — AI & Software Engineer building practical AI agents, fraud detection pipelines, and full-stack web applications.",
+    siteName: "Vardhan Reddy",
     images: [
       {
         url: "/profile.png",
         width: 600,
         height: 600,
-        alt: "Vardhan Kumar Reddy RamiReddy - AI Engineer",
+        alt: "Vardhan Kumar Reddy RamiReddy",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Vardhan Kumar Reddy RamiReddy | AI Engineer",
+    title: "Vardhan Kumar Reddy RamiReddy | AI & Software Engineer",
     description:
-      "Vardhan Kumar Reddy RamiReddy — AI Engineer building Generative AI, AI Agents, Machine Learning and software engineering projects.",
+      "Vardhan Kumar Reddy RamiReddy — AI & Software Engineer building practical AI agents, fraud detection pipelines, and full-stack web applications.",
     images: ["/profile.png"],
     creator: "@VardhanReddy024",
   },
@@ -109,11 +109,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrains.variable} dark`}>
+    <html lang="en" className={`${inter.variable} ${jetbrains.variable}`}>
       <head>
         <PersonJsonLd />
       </head>
-      <body className="min-h-screen bg-background text-slate-200 technical-grid antialiased flex flex-col justify-between">
+      <body className="min-h-screen bg-background text-ink antialiased flex flex-col justify-between">
         <div>
           <Navbar />
           <main id="main-content">{children}</main>
